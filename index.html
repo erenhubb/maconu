@@ -38,7 +38,19 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-o
 .rk{font:800 24px/1 'Barlow Condensed',sans-serif;color:var(--soft);text-align:center}
 .row.top .rk{color:var(--pitch)}
 .row.r1 .rk{color:#C9A227}
-.tm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm{font-weight:700;display:flex;align-items:center;gap:8px;min-width:0}
+.tm .tn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lg{position:relative;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--chip);font-size:11px;font-weight:700;color:var(--soft);flex:none;overflow:hidden;line-height:1}
+.lg img+.li{visibility:hidden}
+.lg .li{font-weight:700}
+.lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--panel)}
+:root[data-theme=dark] .lg img{background:#fff;padding:2px;box-sizing:border-box;border-radius:50%}
+.lg.md{width:44px;height:44px;font-size:18px}
+.lg.big{width:46px;height:46px;font-size:20px;margin-right:4px}
+.lg.xl{width:68px;height:68px;font-size:28px;background:var(--chip)}
+.lg.xl img,.lg.md img{background:transparent;padding:0}
+:root[data-theme=dark] .lg.xl img,:root[data-theme=dark] .lg.md img,:root[data-theme=dark] .lg.big img{background:transparent;padding:0;filter:drop-shadow(0 0 1px rgb(255 255 255/.6))}
+.lg.big img{background:transparent;padding:0}
 .meta{font-size:12.5px;color:var(--soft)}
 .val{font:800 28px/1 'Barlow Condensed',sans-serif;text-align:end;white-space:nowrap}
 .val small{display:block;font:600 12px/1.3 Inter,sans-serif;color:var(--soft)}
@@ -137,6 +149,12 @@ body:not(.vetk) #evp{display:none}
 body.vetk #grp,body.vetk #tabs,body.vetk .ctl,body.vetk #pages,body.vetk .wrap>.nav{display:none}
 #evp{display:flex;flex-direction:column;gap:12px;padding-bottom:20px}
 .evh{margin:10px 0 0;font:800 28px/1 'Barlow Condensed',sans-serif}
+.evx{position:relative;overflow:hidden;background:linear-gradient(165deg,color-mix(in srgb,var(--pitch) 13%,var(--panel)) 0%,var(--panel) 55%)!important}
+.evx>*:not(.bgl){position:relative}
+.bgl{position:absolute;width:190px;height:190px;object-fit:contain;opacity:.09;pointer-events:none;top:-26px}
+.bgl.l{left:-56px;transform:rotate(-14deg)}.bgl.r{right:-56px;transform:rotate(14deg)}
+.tmx{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.tmx b{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .evc{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .evtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--soft);font-weight:600}
 .evst{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--soft);white-space:nowrap}
@@ -180,6 +198,21 @@ body.vetk #grp,body.vetk #tabs,body.vetk .ctl,body.vetk #pages,body.vetk .wrap>.
 .rules{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14px}
 .rules summary{font-weight:700;cursor:pointer}
 .rules table{width:100%;border-collapse:collapse;margin-top:8px}.rules td{padding:5px 0;border-top:1px solid var(--line)}.rules td:last-child{text-align:right;font-weight:700}
+.pk{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.pkm{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.pkm .x{font:800 18px/1 'Barlow Condensed',sans-serif;color:var(--soft)}
+.pks{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:120px;border-radius:16px;border:2px dashed var(--line);background:var(--bg);color:var(--ink);font-family:inherit;cursor:pointer;padding:10px;min-width:0}
+.pks b{font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pks.on{border:2px solid var(--pitch);box-shadow:0 0 0 3px color-mix(in srgb,var(--pitch) 20%,transparent)}
+.pks .plus{width:68px;height:68px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-size:32px;color:var(--soft)}
+.lgc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.lgc::-webkit-scrollbar{display:none}
+.lgc button{flex:none;height:34px;padding:0 12px;border-radius:999px;border:none;background:var(--chip);color:var(--soft);font-weight:700;font-size:13px;font-family:inherit;cursor:pointer;white-space:nowrap}
+.lgc button[aria-pressed=true]{background:var(--pitch);color:#fff}
+.tcar{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:92px;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.tile{scroll-snap-align:start;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;cursor:pointer}
+.tile span:not(.lg){font-size:12px;font-weight:600;line-height:1.2;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tile.sel{border-color:var(--pitch);background:color-mix(in srgb,var(--pitch) 12%,var(--bg))}
+.tile i{position:absolute;top:4px;right:4px;font-style:normal;font-size:10px;font-weight:800;background:var(--pitch);color:#fff;border-radius:6px;padding:2px 5px}
 .adm2{background:var(--panel);border:1.5px dashed #C9A227;border-radius:16px;padding:12px 14px}
 .adm2 summary{font-weight:700;cursor:pointer}
 .adm2 .f{margin-top:10px}
@@ -280,7 +313,7 @@ body.vetk #grp,body.vetk #tabs,body.vetk .ctl,body.vetk #pages,body.vetk .wrap>.
 <div class="scr" id="adml"></div>
 </div></div>
 <div class="tp" id="tp" role="dialog" aria-modal="true" aria-labelledby="tpn"><div class="in">
-<div class="tph"><button class="back" id="tpback" type="button" aria-label="Geri">‹</button><div style="min-width:0"><h2 id="tpn"></h2><small id="tpl"></small></div><button class="fav" id="tpfav" type="button" aria-pressed="false" aria-label="Favorilere ekle">☆</button></div>
+<div class="tph"><button class="back" id="tpback" type="button" aria-label="Geri">‹</button><span id="tplg"></span><div style="min-width:0"><h2 id="tpn"></h2><small id="tpl"></small></div><button class="fav" id="tpfav" type="button" aria-pressed="false" aria-label="Favorilere ekle">☆</button></div>
 <div class="sum" id="tps"></div>
 <div class="ml" id="tpm"></div>
 </div></div>
@@ -295,7 +328,7 @@ const DICT={'Son güncelleme':'Last updated','Takım ara (örn. Beşiktaş)':'Se
 'Gol':'Goals','Duran top':'Set pieces','Disiplin':'Discipline','Oyun':'Play',
 'Gol atma':'Goals scored','Gol yeme':'Goals conceded','1.5 Üst':'Over 1.5','2.5 Üst':'Over 2.5','3.5 Üst':'Over 3.5','2.5 Alt':'Under 2.5','KG':'BTTS','Gol yemeden':'Clean sheet','Golsüz':'Failed to score','Korner':'Corners','Penaltı':'Penalties','Kart':'Cards','Faul':'Fouls','Şut':'Shots','İsabetli şut':'Shots on target','Topla oynama':'Possession','Ofsayt':'Offsides',
 'gol / maç':'goals / match','yenen gol / maç':'conceded / match','maçların %':'of matches','korner / maç':'corners / match','penaltı / maç':'pens / match','kart / maç':'cards / match','faul / maç':'fouls / match','şut / maç':'shots / match','isabetli şut / maç':'on target / match','ortalama':'average','ofsayt / maç':'offsides / match',
-'Tüm ligler':'All leagues','Belçika Pro Lig':'Belgian Pro League','Kaldır':'Remove',"Etkinlik":"Predict","Günün Maçı":"Match of the Day","Liderlik":"Leaderboard","Bu hafta":"This week","Genel":"All time","Puanlama nasıl?":"How does scoring work?","gün":"d","sa":"h","dk":"min","Her maç için skor ve toplam korner tahmini yaparsın. Maç başına en fazla 10 puan.":"For each match you predict the score and total corners. Up to 10 points per match.","Tam skor":"Exact score","Taraf + gol farkı doğru (örn. 2-1 / 3-2)":"Right result + goal difference (e.g. 2-1 / 3-2)","Sadece taraf doğru":"Right result only","Korner tam":"Exact corners","Korner 1 farkla":"Corners off by 1","Korner 2 farkla":"Corners off by 2","Skor + korner ikisi de tam (bonus)":"Exact score + exact corners (bonus)","Tahminler maça 36 saat kala açılır, 12 saat kala kapanır. Kapanınca herkesin tahmin dağılımı görünür.":"Predictions open 36 hours before kick-off and close 12 hours before. Once closed, everyone's prediction split is shown.","Azalt":"Decrease","Artır":"Increase","Bu maça kimse tahmin yapmadı.":"Nobody predicted this match.","Beraberlik":"Draw","tahmin":"predictions","ort. korner tahmini":"avg. corner guess","Etkinlikler yüklenemedi. Biraz sonra tekrar dene.":"Couldn't load events. Try again later.","Şu an planlanmış maç yok. Yeni maç eklenince burada görünecek.":"No match scheduled right now. New matches will appear here.","Açılışa":"Opens in","Açık · kapanışa":"Open · closes in","Tahminler kapandı":"Predictions closed","Sonuç bekleniyor":"Awaiting result","Bitti":"Finished","Korner":"Corners","Tahminler şu tarihte açılacak:":"Predictions open on:","Tahmin yapmak için giriş yap":"Log in to predict","Önce kullanıcı adını seç":"Choose a username first","Liderlik tablosunda kullanıcı adınla görüneceksin.":"You'll appear on the leaderboard with your username.","Toplam korner":"Total corners","İki takımın kornerleri toplamı":"Both teams' corners combined","Kayıtlı tahminin":"Your saved prediction","korner":"corners","Tahmini güncelle":"Update prediction","Tahmini gönder":"Submit prediction","Kapanışa kadar istediğin kadar değiştirebilirsin.":"You can change it as often as you like until it closes.","Senin tahminin":"Your prediction","Bu maça tahmin yapmadın.":"You didn't predict this match.","Şu ana kadar":"So far","Tahminin kaydedildi ✓":"Prediction saved ✓","Tahminler kapanmış ya da kullanıcı adın yok.":"Predictions are closed or you don't have a username.","Kaydedilemedi, tekrar dene.":"Couldn't save, try again.","Sıralama yüklenemedi.":"Couldn't load the leaderboard.","Henüz puan alan yok. İlk maç sonuçlanınca sıralama burada başlayacak.":"No points yet. The leaderboard starts once the first match is settled.","puan":"pts","tam skor":"exact","Yönetici: maç ekle":"Admin: add match","Ev sahibi":"Home team","Deplasman":"Away team","Maç başlama saati (senin saatinle)":"Kick-off time (your local time)","Maçı ekle":"Add match","Emin misin? Sil":"Sure? Delete","Sil":"Delete","Tahmin açılış":"Opens","kapanış":"closes","Bu maç için çok geç: tahminler maça 12 saat kala kapanıyor.":"Too late for this match: predictions close 12 hours before kick-off.","İki takım aynı olamaz.":"Teams can't be the same.","Eklenemedi":"Couldn't add","Maç eklendi ✓":"Match added ✓","Silinemedi":"Couldn't delete","Maç silindi":"Match deleted","Şifre en az 8 karakter olmalı; en az 1 büyük harf, 1 küçük harf ve 1 rakam içermeli.":"Password must be at least 8 characters with at least 1 uppercase letter, 1 lowercase letter and 1 number.","Kullanıcı adını 6 ayda sadece 1 kez değiştirebilirsin.":"You can change your username only once every 6 months.","Şifre (8+ karakter, 1 büyük harf, 1 rakam)":"Password (8+ chars, 1 uppercase, 1 number)","Yeni şifre (8+ karakter, 1 büyük harf, 1 rakam)":"New password (8+ chars, 1 uppercase, 1 number)","Eminim":"I'm sure","Kullanıcı adını şu tarihte tekrar değiştirebilirsin:":"You can change your username again on:","6 ayda sadece 1 kez değiştirilebilir.":"Can be changed once every 6 months.","Bunu kaydedersen 6 ay boyunca değiştiremezsin. Emin misin? Eminsen tekrar bas.":"If you save this, you can't change it for 6 months. Sure? Tap again to confirm.","E-posta ya da şifre yanlış.":"Wrong email or password.","Önce mailine gelen doğrulama linkine bas.":"Please click the confirmation link in your email first.","Çok fazla deneme oldu. Birkaç dakika bekleyip tekrar dene.":"Too many attempts. Wait a few minutes and try again.","Bu e-posta ile zaten hesap var. Giriş yapmayı dene.":"An account with this email already exists. Try logging in.","Şifre en az 8 karakter olmalı.":"Password must be at least 8 characters.","E-posta adresi geçersiz.":"Invalid email address.","Bir sorun oldu. Biraz sonra tekrar dene.":"Something went wrong. Try again later.","Yeni şifreni yaz.":"Enter your new password.","Yeni şifre (en az 8 karakter)":"New password (min 8 characters)","Şifreyi kaydet":"Save password","Profil fotoğrafını değiştir":"Change profile photo","E-posta":"Email","Kullanıcı adı":"Username","henüz seçmedin":"not chosen yet","örn. yusuf_10":"e.g. john_10","Kaydet":"Save","3-20 karakter: küçük harf, rakam, _ ve .":"3-20 characters: lowercase letters, numbers, _ and .","Kullanıcılar":"Users","Giriş yap":"Log in","Kayıt ol":"Sign up","veya":"or","Hesabının e-postasını yaz, şifre sıfırlama linki gönderelim.":"Enter your account email and we'll send a reset link.","Link gönder":"Send link","Girişe dön":"Back to log in","Kullanıcı adı (örn. yusuf_10)":"Username (e.g. john_10)","Şifre (en az 8 karakter)":"Password (min 8 characters)","Şifre":"Password","Şifremi unuttum":"Forgot password","Profil fotoğrafı güncellendi":"Profile photo updated","Bu dosya açılamadı. Başka bir fotoğraf dene.":"Couldn't open this file. Try another photo.","Kullanıcı adı 3-20 karakter olmalı: küçük harf, rakam, _ ve .":"Username must be 3-20 characters: lowercase letters, numbers, _ and .","Bu kullanıcı adı alınmış, başka bir tane dene.":"That username is taken, try another.","Neredeyse bitti! Mailine bir doğrulama linki gönderdik. Linke basınca hesabın açılacak. (Gelmezse gereksiz/spam klasörüne bak.)":"Almost done! We sent a confirmation link to your email. Click it to activate your account. (Check spam if it doesn't arrive.)","Mail gönderildi. Mailindeki linke basınca yeni şifreni belirleyebileceksin.":"Email sent. Click the link in it to set a new password.","Şifren değişti":"Password changed","Kullanıcı adın kaydedildi":"Username saved","Bu listeyi sadece yönetici görebilir.":"Only the admin can see this list.","kullanıcı adı yok":"no username","Kayıt":"Joined","Son giriş":"Last login","Onaysız":"Unconfirmed","Henüz kimse yok.":"No one yet.",'Google ile giriş yap':'Sign in with Google','Çıkış yap':'Log out','Giriş yapınca tahmin etkinliklerine katılabilecek, favorilerini her cihazda göreceksin.':'Sign in to join prediction events and keep your favourites on every device.','Giriş şu an kullanılamıyor. Biraz sonra tekrar dene.':'Sign-in is unavailable right now. Try again later.','Çıkış yapıldı':'Logged out','Hoş geldin':'Welcome','Favorilerden çıkar':'Remove from favourites','Favorilerden çıkarıldı':'Removed from favourites','En fazla 3 favori takım seçebilirsin':'You can pick up to 3 favourite teams','★ Favorilere eklendi':'★ Added to favourites','Geç ✕':'Skip ✕','KG Var':'BTTS','Korner ort.':'Avg corners','Favori':'Favourite',
+'Tüm ligler':'All leagues','Belçika Pro Lig':'Belgian Pro League','Kaldır':'Remove',"Listeden seç":"Pick from list","Ev sahibini seç":"Pick the home team","Deplasmanı seç":"Pick the away team","aşağıda kaydır, takıma dokun":"swipe below and tap a team","Tümü":"All","EV":"H","DEP":"A","Listede yok mu? Elle yaz":"Not in the list? Type it","İki takımı da seç.":"Pick both teams.","Maç saatini seç.":"Pick the kick-off time.","Etkinlik":"Predict","Günün Maçı":"Match of the Day","Liderlik":"Leaderboard","Bu hafta":"This week","Genel":"All time","Puanlama nasıl?":"How does scoring work?","gün":"d","sa":"h","dk":"min","Her maç için skor ve toplam korner tahmini yaparsın. Maç başına en fazla 10 puan.":"For each match you predict the score and total corners. Up to 10 points per match.","Tam skor":"Exact score","Taraf + gol farkı doğru (örn. 2-1 / 3-2)":"Right result + goal difference (e.g. 2-1 / 3-2)","Sadece taraf doğru":"Right result only","Korner tam":"Exact corners","Korner 1 farkla":"Corners off by 1","Korner 2 farkla":"Corners off by 2","Skor + korner ikisi de tam (bonus)":"Exact score + exact corners (bonus)","Tahminler maça 36 saat kala açılır, 12 saat kala kapanır. Kapanınca herkesin tahmin dağılımı görünür.":"Predictions open 36 hours before kick-off and close 12 hours before. Once closed, everyone's prediction split is shown.","Azalt":"Decrease","Artır":"Increase","Bu maça kimse tahmin yapmadı.":"Nobody predicted this match.","Beraberlik":"Draw","tahmin":"predictions","ort. korner tahmini":"avg. corner guess","Etkinlikler yüklenemedi. Biraz sonra tekrar dene.":"Couldn't load events. Try again later.","Şu an planlanmış maç yok. Yeni maç eklenince burada görünecek.":"No match scheduled right now. New matches will appear here.","Açılışa":"Opens in","Açık · kapanışa":"Open · closes in","Tahminler kapandı":"Predictions closed","Sonuç bekleniyor":"Awaiting result","Bitti":"Finished","Korner":"Corners","Tahminler şu tarihte açılacak:":"Predictions open on:","Tahmin yapmak için giriş yap":"Log in to predict","Önce kullanıcı adını seç":"Choose a username first","Liderlik tablosunda kullanıcı adınla görüneceksin.":"You'll appear on the leaderboard with your username.","Toplam korner":"Total corners","İki takımın kornerleri toplamı":"Both teams' corners combined","Kayıtlı tahminin":"Your saved prediction","korner":"corners","Tahmini güncelle":"Update prediction","Tahmini gönder":"Submit prediction","Kapanışa kadar istediğin kadar değiştirebilirsin.":"You can change it as often as you like until it closes.","Senin tahminin":"Your prediction","Bu maça tahmin yapmadın.":"You didn't predict this match.","Şu ana kadar":"So far","Tahminin kaydedildi ✓":"Prediction saved ✓","Tahminler kapanmış ya da kullanıcı adın yok.":"Predictions are closed or you don't have a username.","Kaydedilemedi, tekrar dene.":"Couldn't save, try again.","Sıralama yüklenemedi.":"Couldn't load the leaderboard.","Henüz puan alan yok. İlk maç sonuçlanınca sıralama burada başlayacak.":"No points yet. The leaderboard starts once the first match is settled.","puan":"pts","tam skor":"exact","Yönetici: maç ekle":"Admin: add match","Ev sahibi":"Home team","Deplasman":"Away team","Maç başlama saati (senin saatinle)":"Kick-off time (your local time)","Maçı ekle":"Add match","Emin misin? Sil":"Sure? Delete","Sil":"Delete","Tahmin açılış":"Opens","kapanış":"closes","Bu maç için çok geç: tahminler maça 12 saat kala kapanıyor.":"Too late for this match: predictions close 12 hours before kick-off.","İki takım aynı olamaz.":"Teams can't be the same.","Eklenemedi":"Couldn't add","Maç eklendi ✓":"Match added ✓","Silinemedi":"Couldn't delete","Maç silindi":"Match deleted","Şifre en az 8 karakter olmalı; en az 1 büyük harf, 1 küçük harf ve 1 rakam içermeli.":"Password must be at least 8 characters with at least 1 uppercase letter, 1 lowercase letter and 1 number.","Kullanıcı adını 6 ayda sadece 1 kez değiştirebilirsin.":"You can change your username only once every 6 months.","Şifre (8+ karakter, 1 büyük harf, 1 rakam)":"Password (8+ chars, 1 uppercase, 1 number)","Yeni şifre (8+ karakter, 1 büyük harf, 1 rakam)":"New password (8+ chars, 1 uppercase, 1 number)","Eminim":"I'm sure","Kullanıcı adını şu tarihte tekrar değiştirebilirsin:":"You can change your username again on:","6 ayda sadece 1 kez değiştirilebilir.":"Can be changed once every 6 months.","Bunu kaydedersen 6 ay boyunca değiştiremezsin. Emin misin? Eminsen tekrar bas.":"If you save this, you can't change it for 6 months. Sure? Tap again to confirm.","E-posta ya da şifre yanlış.":"Wrong email or password.","Önce mailine gelen doğrulama linkine bas.":"Please click the confirmation link in your email first.","Çok fazla deneme oldu. Birkaç dakika bekleyip tekrar dene.":"Too many attempts. Wait a few minutes and try again.","Bu e-posta ile zaten hesap var. Giriş yapmayı dene.":"An account with this email already exists. Try logging in.","Şifre en az 8 karakter olmalı.":"Password must be at least 8 characters.","E-posta adresi geçersiz.":"Invalid email address.","Bir sorun oldu. Biraz sonra tekrar dene.":"Something went wrong. Try again later.","Yeni şifreni yaz.":"Enter your new password.","Yeni şifre (en az 8 karakter)":"New password (min 8 characters)","Şifreyi kaydet":"Save password","Profil fotoğrafını değiştir":"Change profile photo","E-posta":"Email","Kullanıcı adı":"Username","henüz seçmedin":"not chosen yet","örn. yusuf_10":"e.g. john_10","Kaydet":"Save","3-20 karakter: küçük harf, rakam, _ ve .":"3-20 characters: lowercase letters, numbers, _ and .","Kullanıcılar":"Users","Giriş yap":"Log in","Kayıt ol":"Sign up","veya":"or","Hesabının e-postasını yaz, şifre sıfırlama linki gönderelim.":"Enter your account email and we'll send a reset link.","Link gönder":"Send link","Girişe dön":"Back to log in","Kullanıcı adı (örn. yusuf_10)":"Username (e.g. john_10)","Şifre (en az 8 karakter)":"Password (min 8 characters)","Şifre":"Password","Şifremi unuttum":"Forgot password","Profil fotoğrafı güncellendi":"Profile photo updated","Bu dosya açılamadı. Başka bir fotoğraf dene.":"Couldn't open this file. Try another photo.","Kullanıcı adı 3-20 karakter olmalı: küçük harf, rakam, _ ve .":"Username must be 3-20 characters: lowercase letters, numbers, _ and .","Bu kullanıcı adı alınmış, başka bir tane dene.":"That username is taken, try another.","Neredeyse bitti! Mailine bir doğrulama linki gönderdik. Linke basınca hesabın açılacak. (Gelmezse gereksiz/spam klasörüne bak.)":"Almost done! We sent a confirmation link to your email. Click it to activate your account. (Check spam if it doesn't arrive.)","Mail gönderildi. Mailindeki linke basınca yeni şifreni belirleyebileceksin.":"Email sent. Click the link in it to set a new password.","Şifren değişti":"Password changed","Kullanıcı adın kaydedildi":"Username saved","Bu listeyi sadece yönetici görebilir.":"Only the admin can see this list.","kullanıcı adı yok":"no username","Kayıt":"Joined","Son giriş":"Last login","Onaysız":"Unconfirmed","Henüz kimse yok.":"No one yet.",'Google ile giriş yap':'Sign in with Google','Çıkış yap':'Log out','Giriş yapınca tahmin etkinliklerine katılabilecek, favorilerini her cihazda göreceksin.':'Sign in to join prediction events and keep your favourites on every device.','Giriş şu an kullanılamıyor. Biraz sonra tekrar dene.':'Sign-in is unavailable right now. Try again later.','Çıkış yapıldı':'Logged out','Hoş geldin':'Welcome','Favorilerden çıkar':'Remove from favourites','Favorilerden çıkarıldı':'Removed from favourites','En fazla 3 favori takım seçebilirsin':'You can pick up to 3 favourite teams','★ Favorilere eklendi':'★ Added to favourites','Geç ✕':'Skip ✕','KG Var':'BTTS','Korner ort.':'Avg corners','Favori':'Favourite',
 'Bu takımın maç listesi bir sonraki günlük güncellemeyle gelecek.':"This team's match list arrives with the next daily update.",'Veri yüklenemedi. Biraz sonra tekrar dene.':"Couldn't load data. Try again in a bit.",'Bu istatistik için henüz veri yok. Her gün yeni maçlar ekleniyor.':'No data for this stat yet. New matches are added every day.','Bu isimde takım yok. Şimdilik her ligin ilk 5 takımı listede.':'No team with that name. For now each league\'s top 5 teams are listed.'};
 const t=x=>EN&&DICT[x]!=null?DICT[x]:x;
 if(EN){document.documentElement.lang='en';
@@ -331,6 +364,9 @@ let D=null,ord='desc',lig='all',cur=0;
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(v,d)=>EN?v.toFixed(d):v.toFixed(d).replace('.',',');
 const P=x=>EN?x+'%':'%'+x;
+const LOGO=id=>id?'https://media.api-sports.io/football/teams/'+id+'.png':'';
+let N2I={};
+const lg=(id,name,cls)=>`<span class="lg${cls?' '+cls:''}" aria-hidden="true">${id?`<img src="${LOGO(id)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:''}<b class="li">${esc(String(name||'?').trim().slice(0,1).toUpperCase())}</b></span>`;
 
 function buildTabs(){$('tabs').innerHTML=STATS.map((S,i)=>`<button class="tab" type="button" role="tab" aria-selected="${i===0}">${S.ad}</button>`).join('');$('tabs').scrollLeft=0}
 buildTabs();
@@ -351,7 +387,7 @@ function render(){
   return `<section class="page" role="tabpanel" aria-label="${S.ad}">
 <div class="ph"><h2>${S.ad}</h2><small>${EN?'Season average · '+(ord==='desc'?'most':'least'):'Sezon ortalaması · '+(ord==='desc'?'en çok':'en az')}</small></div>
 <p class="lgavg">${info}</p>
-${rows.length?(()=>{const R=(T,i,pin)=>{const s=T.stats[S.id];return `<div class="row${i<3?' top':''}${i===0?' r1':''}${pin?' pin':''}" data-id="${T.id}" role="button" tabindex="0"><span class="rk">${i+1}</span><div><div class="tm">${FAV.includes(T.id)?'<span class="st" aria-label="'+t('Favori')+'">★</span>':''}${esc(T.name)}</div><div class="meta">${esc(LIGS[T.lc]||T.lc)} · ${s.n} ${EN?(s.n===1?'match':'matches'):'maç'}</div></div><div class="val num">${S.pct?P(fmt(s.v,S.d)):fmt(s.v,S.d)}<small>${S.bir}</small></div><div class="bar"><i style="width:${Math.round(s.v/mx*100)}%"></i></div></div>`};const pins=Q?[]:rows.map((T,i)=>[T,i]).filter(([T])=>FAV.includes(T.id));const shown=rows.map((T,i)=>[T,i]).filter(([T])=>!Q||norm(T.name).includes(Q));return (pins.length?pins.map(([T,i])=>R(T,i,1)).join('')+'<div class="pinsep"></div>':'')+(shown.length?shown.map(([T,i])=>R(T,i,0)).join(''):'<p class="empty">'+t('Bu isimde takım yok. Şimdilik her ligin ilk 5 takımı listede.')+'</p>')})():'<p class="empty">'+t('Bu istatistik için henüz veri yok. Her gün yeni maçlar ekleniyor.')+'</p>'}
+${rows.length?(()=>{const R=(T,i,pin)=>{const s=T.stats[S.id];return `<div class="row${i<3?' top':''}${i===0?' r1':''}${pin?' pin':''}" data-id="${T.id}" role="button" tabindex="0"><span class="rk">${i+1}</span><div><div class="tm">${lg(T.id,T.name)}<span class="tn">${FAV.includes(T.id)?'<span class="st" aria-label="'+t('Favori')+'">★</span>':''}${esc(T.name)}</span></div><div class="meta">${esc(LIGS[T.lc]||T.lc)} · ${s.n} ${EN?(s.n===1?'match':'matches'):'maç'}</div></div><div class="val num">${S.pct?P(fmt(s.v,S.d)):fmt(s.v,S.d)}<small>${S.bir}</small></div><div class="bar"><i style="width:${Math.round(s.v/mx*100)}%"></i></div></div>`};const pins=Q?[]:rows.map((T,i)=>[T,i]).filter(([T])=>FAV.includes(T.id));const shown=rows.map((T,i)=>[T,i]).filter(([T])=>!Q||norm(T.name).includes(Q));return (pins.length?pins.map(([T,i])=>R(T,i,1)).join('')+'<div class="pinsep"></div>':'')+(shown.length?shown.map(([T,i])=>R(T,i,0)).join(''):'<p class="empty">'+t('Bu isimde takım yok. Şimdilik her ligin ilk 5 takımı listede.')+'</p>')})():'<p class="empty">'+t('Bu istatistik için henüz veri yok. Her gün yeni maçlar ekleniyor.')+'</p>'}
 </section>`}).join('');
  if(prog!==null)endProg();const p=$('pages');p.style.scrollBehavior='auto';p.scrollLeft=cur*step();p.style.scrollBehavior='';
 }
@@ -437,7 +473,7 @@ const tdate=d=>new Date(d+'T12:00:00').toLocaleDateString(EN?'en-GB':'tr-TR',{da
 function showTeam(id){
  const T=D.teams.find(x=>x.id===id);if(!T)return;
  tpId=id;favUI();
- $('tpn').textContent=T.name;$('tpl').textContent=LIGS[T.lc]||T.lc;
+ $('tpn').textContent=T.name;$('tpl').textContent=LIGS[T.lc]||T.lc;$('tplg').innerHTML=lg(T.id,T.name,'big');
  const L=(T.son10||[]).filter(m=>m.hg!=null&&m.ag!=null);
  const n=L.length;
  const ust=L.filter(m=>m.hg+m.ag>2.5).length, kg=L.filter(m=>m.hg>0&&m.ag>0).length;
@@ -631,8 +667,9 @@ function evUI(){
   const st=evState(e),p=PREDS[e.id],S=EVST[e.id],n=Date.now();
   const chip={soon:`<span class="evst">${t('Açılışa')} ${rel(new Date(e.opens_at)-n)}</span>`,open:`<span class="evst open">${t('Açık · kapanışa')} ${rel(new Date(e.closes_at)-n)}</span>`,
    closed:`<span class="evst">${t('Tahminler kapandı')}</span>`,played:`<span class="evst live">${t('Sonuç bekleniyor')}</span>`,done:`<span class="evst">${t('Bitti')}</span>`}[st];
-  const head=`<div class="evtop"><span>${esc(e.league||'')}</span>${chip}</div>
-<div class="vs"><b>${esc(e.home)}</b>${st==='done'?`<span class="sc">${e.home_goals} - ${e.away_goals}</span>`:'<span class="x">VS</span>'}<b>${esc(e.away)}</b></div>
+  const hid=e.home_id||N2I[e.home.toLowerCase()],aid=e.away_id||N2I[e.away.toLowerCase()];
+  const head=`${hid?`<img class="bgl l" src="${LOGO(hid)}" alt="" aria-hidden="true" onerror="this.remove()">`:''}${aid?`<img class="bgl r" src="${LOGO(aid)}" alt="" aria-hidden="true" onerror="this.remove()">`:''}<div class="evtop"><span>${esc(e.league||'')}</span>${chip}</div>
+<div class="vs"><div class="tmx">${lg(hid,e.home,'xl')}<b>${esc(e.home)}</b></div>${st==='done'?`<span class="sc">${e.home_goals} - ${e.away_goals}</span>`:'<span class="x">VS</span>'}<div class="tmx">${lg(aid,e.away,'xl')}<b>${esc(e.away)}</b></div></div>
 <p class="when">${fdt(e.kickoff)}${st==='done'?' · '+t('Korner')+': '+e.corners:''}</p>`;
   let body='';
   if(st==='soon')body=`<p class="note">${t('Tahminler şu tarihte açılacak:')} <b>${fdt(e.opens_at)}</b></p>`;
@@ -650,7 +687,7 @@ ${p?`<div class="mine"><span>${t('Kayıtlı tahminin')}</span><b>${p.home_goals}
    body=mine+statsHTML(e,S,p);
   }
   if(ADMIN&&st==='soon'||ADMIN&&st==='open')body+=S?`<p class="note">👑 ${t('Şu ana kadar')} ${S.total} ${t('tahmin')}</p>`:'';
-  return `<article class="evc">${head}${body}</article>`}).join('');
+  return `<article class="evc evx">${head}${body}</article>`}).join('');
 }
 $('evl').addEventListener('click',async e=>{
  const go=e.target.closest('[data-go]');if(go){openS(go.dataset.go);return}
@@ -683,40 +720,70 @@ function lbUI(){
  L.innerHTML=`<div class="evc"><div class="pod">${pod(p2)}${pod(p1)}${pod(p3)}</div></div>`+(rest.length||mine?`<div class="evc" style="gap:0;padding:8px 12px">${rest.map(row).join('')}${mine?'<div class="lbsep">⋯</div>'+row(mine):''}</div>`:'');
 }
 $('lbseg').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b||b.dataset.p===LBP)return;LBP=b.dataset.p;$('lbseg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));loadLb()});
+let PICK={home:null,away:null,slot:'home',lf:'all',manual:false,mh:'',ma:'',league:'',ko:''};
 function admUI(){
  const A=$('evadm');if(!ADMIN){A.innerHTML='';return}
- const teams=D&&D.teams?[...new Set(D.teams.map(x=>x.name))].sort():[];
+ const car=A.querySelector('.tcar'),sl=car?car.scrollLeft:0,op=A.querySelector('details')?A.querySelector('details').open:null;
+ const TE=D&&D.teams?D.teams.slice().sort((x,y)=>x.name.localeCompare(y.name)):[];
+ const lcs=[...new Set(TE.map(x=>x.lc))];
  const ligs=[...Object.values(LIGS),'Şampiyonlar Ligi','Avrupa Ligi','Konferans Ligi','Türkiye Kupası','Diğer'];
  const up=(EVS||[]).filter(e=>!e.settled_at);
- A.innerHTML=`<details class="adm2"${up.length?'':' open'}><summary>👑 ${t('Yönetici: maç ekle')}</summary>
-<form class="f" id="admf"><datalist id="tml">${teams.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
-<input name="home" list="tml" required maxlength="40" placeholder="${t('Ev sahibi')}"><input name="away" list="tml" required maxlength="40" placeholder="${t('Deplasman')}">
-<select name="league">${ligs.map(x=>`<option>${esc(x)}</option>`).join('')}</select>
-<label class="note" style="text-align:left">${t('Maç başlama saati (senin saatinle)')}<input name="ko" type="datetime-local" required style="margin-top:6px"></label>
+ const slotB=k=>{const T=PICK[k];return `<button type="button" class="pks${PICK.slot===k&&!PICK.manual?' on':''}" data-slot="${k}">${T?lg(T.id,T.name,'xl')+'<b>'+esc(T.name)+'</b>':'<span class="plus">+</span><b>'+(k==='home'?t('Ev sahibi'):t('Deplasman'))+'</b>'}</button>`};
+ const vis=TE.filter(x=>PICK.lf==='all'||x.lc===PICK.lf);
+ A.innerHTML=`<details class="adm2"${op===null?(up.length?'':' open'):(op?' open':'')}><summary>👑 ${t('Yönetici: maç ekle')}</summary>
+<div class="pk">
+${PICK.manual?`<div class="f"><input id="mh" maxlength="40" placeholder="${t('Ev sahibi')}" value="${esc(PICK.mh)}"><input id="ma" maxlength="40" placeholder="${t('Deplasman')}" value="${esc(PICK.ma)}"></div><button type="button" class="lnk" data-man>‹ ${t('Listeden seç')}</button>`:
+`<div class="pkm">${slotB('home')}<span class="x">VS</span>${slotB('away')}</div>
+<p class="note">${PICK.slot==='home'?t('Ev sahibini seç'):t('Deplasmanı seç')}: ${t('aşağıda kaydır, takıma dokun')}</p>
+<div class="lgc">${['all',...lcs].map(c=>`<button type="button" data-lf="${c}" aria-pressed="${PICK.lf===c}">${c==='all'?t('Tümü'):esc(LIGS[c]||c)}</button>`).join('')}</div>
+<div class="tcar">${vis.map(T=>{const sel=(PICK.home&&PICK.home.id===T.id)?'H':(PICK.away&&PICK.away.id===T.id)?'A':'';return `<button type="button" class="tile${sel?' sel':''}" data-pick="${T.id}">${lg(T.id,T.name,'md')}<span>${esc(T.name)}</span>${sel?`<i>${sel==='H'?t('EV'):t('DEP')}</i>`:''}</button>`}).join('')}</div>
+<button type="button" class="lnk" data-man>${t('Listede yok mu? Elle yaz')}</button>`}
+<form class="f" id="admf"><select name="league" id="admlg">${ligs.map(x=>`<option${x===PICK.league?' selected':''}>${esc(x)}</option>`).join('')}</select>
+<label class="note" style="text-align:left">${t('Maç başlama saati (senin saatinle)')}<input name="ko" type="datetime-local" required style="margin-top:6px" value="${esc(PICK.ko)}"></label>
 <p class="note" id="admw" style="text-align:left"></p>
-<button class="pbtn">${t('Maçı ekle')}</button></form>
+<button class="pbtn">${t('Maçı ekle')}</button></form></div>
 ${up.length?`<div class="adml">${up.map(e=>`<div><span>${esc(e.home)} – ${esc(e.away)}<br><small class="note">${fdt(e.kickoff)}</small></span><button type="button" data-del="${e.id}" class="${DELC===e.id?'sure':''}">${DELC===e.id?t('Emin misin? Sil'):t('Sil')}</button></div>`).join('')}</div>`:''}</details>`;
+ const c2=A.querySelector('.tcar');if(c2)c2.scrollLeft=sl;
+ admW();
 }
-$('evadm').addEventListener('input',e=>{if(e.target.name!=='ko')return;const k=new Date(e.target.value);if(isNaN(k)){$('admw').textContent='';return}
- $('admw').textContent=t('Tahmin açılış')+': '+fdt(+k-OPEN_H*3600e3)+' · '+t('kapanış')+': '+fdt(+k-CLOSE_H*3600e3)});
-$('evadm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=n=>f.elements[n].value.trim();
- const k=new Date(f.elements.ko.value);if(isNaN(k))return;
+function admW(){const w=$('admw');if(!w)return;const k=new Date(PICK.ko);if(!PICK.ko||isNaN(k)){w.textContent='';return}
+ w.textContent=t('Tahmin açılış')+': '+fdt(+k-OPEN_H*3600e3)+' · '+t('kapanış')+': '+fdt(+k-CLOSE_H*3600e3)}
+$('evadm').addEventListener('input',e=>{const id=e.target.id,n=e.target.name;
+ if(n==='ko'){PICK.ko=e.target.value;admW()}else if(id==='mh')PICK.mh=e.target.value;else if(id==='ma')PICK.ma=e.target.value;else if(id==='admlg')PICK.league=e.target.value});
+$('evadm').addEventListener('change',e=>{if(e.target.id==='admlg')PICK.league=e.target.value});
+$('evadm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
+ let H,A2;
+ if(PICK.manual){H={id:N2I[PICK.mh.trim().toLowerCase()]||null,name:PICK.mh.trim()};A2={id:N2I[PICK.ma.trim().toLowerCase()]||null,name:PICK.ma.trim()}}
+ else{H=PICK.home;A2=PICK.away}
+ if(!H||!A2||H.name.length<2||A2.name.length<2){toast(t('İki takımı da seç.'));return}
+ if(H.name.toLowerCase()===A2.name.toLowerCase()){toast(t('İki takım aynı olamaz.'));return}
+ const k=new Date(f.elements.ko.value);if(isNaN(k)){toast(t('Maç saatini seç.'));return}
  if(+k-CLOSE_H*3600e3<Date.now()){toast(t('Bu maç için çok geç: tahminler maça 12 saat kala kapanıyor.'));return}
- if(v('home').toLowerCase()===v('away').toLowerCase()){toast(t('İki takım aynı olamaz.'));return}
- const r=await sb.from('events').insert({home:v('home'),away:v('away'),league:v('league'),kickoff:k.toISOString(),opens_at:new Date(+k-OPEN_H*3600e3).toISOString(),closes_at:new Date(+k-CLOSE_H*3600e3).toISOString()});
+ const r=await sb.from('events').insert({home:H.name,away:A2.name,home_id:H.id||null,away_id:A2.id||null,league:f.elements.league.value,kickoff:k.toISOString(),opens_at:new Date(+k-OPEN_H*3600e3).toISOString(),closes_at:new Date(+k-CLOSE_H*3600e3).toISOString()});
  if(r.error){toast(t('Eklenemedi')+': '+r.error.message);return}
+ PICK={home:null,away:null,slot:'home',lf:PICK.lf,manual:false,mh:'',ma:'',league:'',ko:''};
  toast(t('Maç eklendi ✓'));loadEv()});
-$('evadm').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=+b.dataset.del;
- if(DELC!==id){DELC=id;admUI();$('evadm').querySelector('details').open=true;return}
+$('evadm').addEventListener('click',async e=>{
+ const sl=e.target.closest('[data-slot]');if(sl){PICK.slot=sl.dataset.slot;admUI();return}
+ const lf=e.target.closest('[data-lf]');if(lf){PICK.lf=lf.dataset.lf;admUI();const c=$('evadm').querySelector('.tcar');if(c)c.scrollLeft=0;return}
+ const pk=e.target.closest('[data-pick]');if(pk){const T=D.teams.find(x=>x.id===+pk.dataset.pick);if(!T)return;
+  const other=PICK.slot==='home'?'away':'home';if(PICK[other]&&PICK[other].id===T.id)PICK[other]=null;
+  PICK[PICK.slot]={id:T.id,name:T.name,lc:T.lc};
+  if(PICK.home&&PICK.away&&PICK.home.lc===PICK.away.lc)PICK.league=LIGS[PICK.home.lc]||PICK.league;
+  else if(PICK.home&&!PICK.away)PICK.league=LIGS[PICK.home.lc]||PICK.league;
+  if(PICK.slot==='home'&&!PICK.away)PICK.slot='away';admUI();return}
+ if(e.target.closest('[data-man]')){PICK.manual=!PICK.manual;admUI();return}
+ const b=e.target.closest('[data-del]');if(!b)return;const id=+b.dataset.del;
+ if(DELC!==id){DELC=id;admUI();return}
  DELC=null;const r=await sb.from('events').delete().eq('id',id);if(r.error){toast(t('Silinemedi'));return}toast(t('Maç silindi'));loadEv()});
 rulesUI();
 
 // --- Otomatik guncelleme: ana ekrana eklenmis uygulama eski surumde kalmasin ---
-const VER='20';
+const VER='21';
 fetch('index.html?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER='(\w+)'/);if(m&&m[1]!==VER&&!sessionStorage.getItem('mv'+m[1])){try{sessionStorage.setItem('mv'+m[1],1)}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{});
 
 fetch('data/stats.json?'+Date.now()).then(r=>r.json()).then(d=>{
- D=d;
+ D=d;N2I={};(d.teams||[]).forEach(x=>N2I[x.name.toLowerCase()]=x.id);
  $('upd').textContent=new Date(d.updated).toLocaleDateString(EN?'en-GB':'tr-TR',{day:'numeric',month:'long',year:'numeric'});
  render();favUI();
 }).catch(()=>{$('pages').innerHTML='<p class="empty" style="flex:1">'+t('Veri yüklenemedi. Biraz sonra tekrar dene.')+'</p>'});
