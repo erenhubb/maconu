@@ -1,0 +1,16 @@
+{
+  "name": "maconu – takım istatistik sıralaması",
+  "short_name": "maconu",
+  "description": "10 büyük lig ve Avrupa kupalarında takımları korner, gol, kart, penaltı ve daha fazlasına göre sırala. Günün maçını tahmin et, liderlik tablosunda yarış.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6FAF7",
+  "theme_color": "#F6FAF7",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
