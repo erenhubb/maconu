@@ -132,6 +132,7 @@ html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
 .grp button{height:46px;border:none;border-radius:12px;background:transparent;color:var(--soft);font:700 16.5px/1 'Barlow Condensed',sans-serif;cursor:pointer;white-space:nowrap}
 .grp button[aria-pressed=true]{background:var(--panel);color:var(--pitch);box-shadow:0 1px 4px rgb(0 0 0/.12)}
 .tab{height:38px;font-size:16px;padding:0 14px}
+html[lang=en] .grp button{font-size:15px}
 </style>
 </head>
 <body>
@@ -160,6 +161,7 @@ html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
 <span class="grab" data-close aria-hidden="true"></span>
 <h2>Ayarlar</h2>
 <div class="opt"><span>Koyu tema<small>Gece gözü yormaz</small></span><button class="sw" id="dark" type="button" role="switch" aria-checked="false" aria-label="Koyu tema"></button></div>
+<div class="opt"><span>English<small>Uygulamayı İngilizce yap</small></span><button class="sw" id="lang" type="button" role="switch" aria-checked="false" aria-label="English"></button></div>
 <div class="opt"><span>Bildirimler<small>Veriler güncellenince haber ver</small></span><span class="soon">Yakında</span></div>
 <div class="opt" style="flex-wrap:wrap"><span>Favori takımlar<small id="favh">Takım sayfasındaki ☆ ile ekle (en fazla 3)</small></span><div class="favl" id="favl"></div></div>
 </div></div>
@@ -184,6 +186,21 @@ html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
 <script>
 {
 const $=id=>document.getElementById(id);
+let LANG='tr';try{if(localStorage.getItem('maconu-dil')==='en')LANG='en'}catch(e){}
+const EN=LANG==='en';
+const DICT={'Son güncelleme':'Last updated','Takım ara (örn. Beşiktaş)':'Search team (e.g. Arsenal)','Takım ara':'Search team','Aramayı temizle':'Clear search','Lig':'League','Sıra yönü':'Sort order','En çok':'Most','En az':'Least','‹ Önceki':'‹ Previous','Sonraki ›':'Next ›','Ana menü':'Main menu','Sıralama':'Rankings','Ayarlar':'Settings','Hesap':'Account','Koyu tema':'Dark mode','Gece gözü yormaz':'Easier on the eyes at night','Uygulamayı İngilizce yap':'App language: English','Bildirimler':'Notifications','Veriler güncellenince haber ver':'Get notified when data updates','Yakında':'Soon','Favori takımlar':'Favourite teams','Takım sayfasındaki ☆ ile ekle (en fazla 3)':'Add with ☆ on a team page (max 3)','Reklamsız kullanım':'No ads','Form sıralaması (son 5 maç)':'Form ranking (last 5 matches)','Daha fazla lig ve takım':'More leagues and teams','Giriş yap / Kayıt ol':'Log in / Sign up','Ayarların ve favorilerin her cihazda':'Your settings and favourites on every device','Geri':'Back','Favorilere ekle':'Add to favourites','Reklam':'Ad','REKLAM':'AD','Burada tam ekran reklam görünecek':'A full-screen ad will appear here','İstatistik grubu':'Stat group','İstatistik sayfaları':'Stat pages',
+'Gol':'Goals','Duran top':'Set pieces','Disiplin':'Discipline','Oyun':'Play',
+'Gol atma':'Goals scored','Gol yeme':'Goals conceded','1.5 Üst':'Over 1.5','2.5 Üst':'Over 2.5','3.5 Üst':'Over 3.5','2.5 Alt':'Under 2.5','KG':'BTTS','Gol yemeden':'Clean sheet','Golsüz':'Failed to score','Korner':'Corners','Penaltı':'Penalties','Kart':'Cards','Faul':'Fouls','Şut':'Shots','İsabetli şut':'Shots on target','Topla oynama':'Possession','Ofsayt':'Offsides',
+'gol / maç':'goals / match','yenen gol / maç':'conceded / match','maçların %':'of matches','korner / maç':'corners / match','penaltı / maç':'pens / match','kart / maç':'cards / match','faul / maç':'fouls / match','şut / maç':'shots / match','isabetli şut / maç':'on target / match','ortalama':'average','ofsayt / maç':'offsides / match',
+'Tüm ligler':'All leagues','Belçika Pro Lig':'Belgian Pro League','Kaldır':'Remove','Favorilerden çıkar':'Remove from favourites','Favorilerden çıkarıldı':'Removed from favourites','En fazla 3 favori takım seçebilirsin':'You can pick up to 3 favourite teams','★ Favorilere eklendi':'★ Added to favourites','Geç ✕':'Skip ✕','KG Var':'BTTS','Korner ort.':'Avg corners','Favori':'Favourite',
+'Bu takımın maç listesi bir sonraki günlük güncellemeyle gelecek.':"This team's match list arrives with the next daily update.",'Veri yüklenemedi. Biraz sonra tekrar dene.':"Couldn't load data. Try again in a bit.",'Bu istatistik için henüz veri yok. Her gün yeni maçlar ekleniyor.':'No data for this stat yet. New matches are added every day.','Bu isimde takım yok. Şimdilik her ligin ilk 5 takımı listede.':'No team with that name. For now each league\'s top 5 teams are listed.'};
+const t=x=>EN&&DICT[x]!=null?DICT[x]:x;
+if(EN){document.documentElement.lang='en';
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const k=n.nodeValue.trim();if(k&&DICT[k]!=null)n.nodeValue=n.nodeValue.replace(k,DICT[k])}
+ document.querySelectorAll('[placeholder],[aria-label]').forEach(e=>{['placeholder','aria-label'].forEach(a=>{const v=e.getAttribute(a);if(v&&DICT[v]!=null)e.setAttribute(a,DICT[v])})});
+ document.title='maconu – team stat rankings';}
+$('lang').setAttribute('aria-checked',EN);
+$('lang').addEventListener('click',()=>{try{localStorage.setItem('maconu-dil',EN?'tr':'en')}catch(e){}location.reload()});
 const LIGS={ING:'Premier League',ISP:'La Liga',ITA:'Serie A',ALM:'Bundesliga',FRA:'Ligue 1',TUR:'Süper Lig',HOL:'Eredivisie',POR:'Liga Portugal',BEL:'Belçika Pro Lig',ING2:'Championship'};
 const ALL=[
  {g:'gol',id:'gol',ad:'Gol atma',bir:'gol / maç',d:2},
@@ -204,18 +221,20 @@ const ALL=[
  {g:'oyun',id:'top',ad:'Topla oynama',bir:'ortalama',d:0,pct:1,partial:1},
  {g:'oyun',id:'ofsayt',ad:'Ofsayt',bir:'ofsayt / maç',d:1,partial:1}
 ];
-const GROUPS=[['gol','Gol'],['duran','Duran top'],['dis','Disiplin'],['oyun','Oyun']];
+const GROUPS=[['gol','Gol'],['duran','Duran top'],['dis','Disiplin'],['oyun','Oyun']].map(([k,v])=>[k,t(v)]);
+ALL.forEach(S=>{S.ad=t(S.ad);S.bir=t(S.bir)});for(const k in LIGS)LIGS[k]=t(LIGS[k]);
 let GRP='gol',STATS=ALL.filter(s=>s.g===GRP);
 let D=null,ord='desc',lig='all',cur=0;
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=(v,d)=>v.toFixed(d).replace('.',',');
+const fmt=(v,d)=>EN?v.toFixed(d):v.toFixed(d).replace('.',',');
+const P=x=>EN?x+'%':'%'+x;
 
 function buildTabs(){$('tabs').innerHTML=STATS.map((S,i)=>`<button class="tab" type="button" role="tab" aria-selected="${i===0}">${S.ad}</button>`).join('');$('tabs').scrollLeft=0}
 buildTabs();
 $('grp').innerHTML=GROUPS.map(([k,v])=>`<button type="button" data-g="${k}" aria-pressed="${k===GRP}">${v}</button>`).join('');
 $('grp').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b||b.dataset.g===GRP)return;GRP=b.dataset.g;STATS=ALL.filter(s=>s.g===GRP);
  $('grp').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cur=0;buildTabs();if(D)render();$('pages').scrollLeft=0});
-$('lig').innerHTML='<option value="all">Tüm ligler</option>'+Object.entries(LIGS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('lig').innerHTML='<option value="all">'+t('Tüm ligler')+'</option>'+Object.entries(LIGS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 
 function render(){
  const list=D.teams.filter(T=>lig==='all'||T.lc===lig);
@@ -225,11 +244,11 @@ function render(){
   const rows=ok.sort((a,b)=>ord==='desc'?b.stats[S.id].v-a.stats[S.id].v:a.stats[S.id].v-b.stats[S.id].v);
   const mx=Math.max(1e-9,...ok.map(T=>T.stats[S.id].v));
   const avg=ok.length?ok.reduce((a,T)=>a+T.stats[S.id].v,0)/ok.length:0;
-  const info=S.partial?`Veri toplanıyor: ${pr.mac_istatistik}/${pr.toplam} maç`:`Ortalama: ${S.pct?'%':''}${fmt(avg,S.d)} · ${rows.length} takım`;
+  const av=S.pct?P(fmt(avg,S.d)):fmt(avg,S.d);const info=S.partial?(EN?`Collecting data: ${pr.mac_istatistik}/${pr.toplam} matches`:`Veri toplanıyor: ${pr.mac_istatistik}/${pr.toplam} maç`):(EN?`Average: ${av} · ${rows.length} teams`:`Ortalama: ${av} · ${rows.length} takım`);
   return `<section class="page" role="tabpanel" aria-label="${S.ad}">
-<div class="ph"><h2>${S.ad}</h2><small>Sezon ortalaması · ${ord==='desc'?'en çok':'en az'}</small></div>
+<div class="ph"><h2>${S.ad}</h2><small>${EN?'Season average · '+(ord==='desc'?'most':'least'):'Sezon ortalaması · '+(ord==='desc'?'en çok':'en az')}</small></div>
 <p class="lgavg">${info}</p>
-${rows.length?(()=>{const R=(T,i,pin)=>{const s=T.stats[S.id];return `<div class="row${i<3?' top':''}${i===0?' r1':''}${pin?' pin':''}" data-id="${T.id}" role="button" tabindex="0"><span class="rk">${i+1}</span><div><div class="tm">${FAV.includes(T.id)?'<span class="st" aria-label="Favori">★</span>':''}${esc(T.name)}</div><div class="meta">${esc(LIGS[T.lc]||T.lc)} · ${s.n} maç</div></div><div class="val num">${S.pct?'%':''}${fmt(s.v,S.d)}<small>${S.bir}</small></div><div class="bar"><i style="width:${Math.round(s.v/mx*100)}%"></i></div></div>`};const pins=Q?[]:rows.map((T,i)=>[T,i]).filter(([T])=>FAV.includes(T.id));const shown=rows.map((T,i)=>[T,i]).filter(([T])=>!Q||norm(T.name).includes(Q));return (pins.length?pins.map(([T,i])=>R(T,i,1)).join('')+'<div class="pinsep"></div>':'')+(shown.length?shown.map(([T,i])=>R(T,i,0)).join(''):'<p class="empty">Bu isimde takım yok. Şimdilik her ligin ilk 5 takımı listede.</p>')})():'<p class="empty">Bu istatistik için henüz veri yok. Her gün yeni maçlar ekleniyor.</p>'}
+${rows.length?(()=>{const R=(T,i,pin)=>{const s=T.stats[S.id];return `<div class="row${i<3?' top':''}${i===0?' r1':''}${pin?' pin':''}" data-id="${T.id}" role="button" tabindex="0"><span class="rk">${i+1}</span><div><div class="tm">${FAV.includes(T.id)?'<span class="st" aria-label="'+t('Favori')+'">★</span>':''}${esc(T.name)}</div><div class="meta">${esc(LIGS[T.lc]||T.lc)} · ${s.n} ${EN?(s.n===1?'match':'matches'):'maç'}</div></div><div class="val num">${S.pct?P(fmt(s.v,S.d)):fmt(s.v,S.d)}<small>${S.bir}</small></div><div class="bar"><i style="width:${Math.round(s.v/mx*100)}%"></i></div></div>`};const pins=Q?[]:rows.map((T,i)=>[T,i]).filter(([T])=>FAV.includes(T.id));const shown=rows.map((T,i)=>[T,i]).filter(([T])=>!Q||norm(T.name).includes(Q));return (pins.length?pins.map(([T,i])=>R(T,i,1)).join('')+'<div class="pinsep"></div>':'')+(shown.length?shown.map(([T,i])=>R(T,i,0)).join(''):'<p class="empty">'+t('Bu isimde takım yok. Şimdilik her ligin ilk 5 takımı listede.')+'</p>')})():'<p class="empty">'+t('Bu istatistik için henüz veri yok. Her gün yeni maçlar ekleniyor.')+'</p>'}
 </section>`}).join('');
  if(prog!==null)endProg();const p=$('pages');p.style.scrollBehavior='auto';p.scrollLeft=cur*step();p.style.scrollBehavior='';
 }
@@ -293,13 +312,13 @@ let tpId=null,toastT=0;
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)};
 const saveFav=()=>{try{localStorage.setItem('maconu-fav',JSON.stringify(FAV))}catch(e){}};
 function favUI(){
- const b=$('tpfav'),on=FAV.includes(tpId);b.setAttribute('aria-pressed',on);b.textContent=on?'★':'☆';b.setAttribute('aria-label',on?'Favorilerden çıkar':'Favorilere ekle');
+ const b=$('tpfav'),on=FAV.includes(tpId);b.setAttribute('aria-pressed',on);b.textContent=on?'★':'☆';b.setAttribute('aria-label',t(on?'Favorilerden çıkar':'Favorilere ekle'));
  const L=$('favl');if(!D){L.innerHTML='';return}
- L.innerHTML=FAV.map(id=>{const T=D.teams.find(x=>x.id===id);return T?`<div class="favi"><span><span class="st">★</span>${esc(T.name)}</span><button type="button" data-unfav="${id}">Kaldır</button></div>`:''}).join('');
+ L.innerHTML=FAV.map(id=>{const T=D.teams.find(x=>x.id===id);return T?`<div class="favi"><span><span class="st">★</span>${esc(T.name)}</span><button type="button" data-unfav="${id}">${t('Kaldır')}</button></div>`:''}).join('');
 }
 function toggleFav(id){
- if(FAV.includes(id)){FAV=FAV.filter(x=>x!==id);toast('Favorilerden çıkarıldı')}
- else{if(FAV.length>=3){toast('En fazla 3 favori takım seçebilirsin');return}FAV.push(id);toast('★ Favorilere eklendi')}
+ if(FAV.includes(id)){FAV=FAV.filter(x=>x!==id);toast(t('Favorilerden çıkarıldı'))}
+ else{if(FAV.length>=3){toast(t('En fazla 3 favori takım seçebilirsin'));return}FAV.push(id);toast(t('★ Favorilere eklendi'))}
  saveFav();favUI();if(D)render();
 }
 $('tpfav').addEventListener('click',()=>{if(tpId!=null)toggleFav(tpId)});
@@ -307,7 +326,7 @@ $('favl').addEventListener('click',e=>{const b=e.target.closest('[data-unfav]');
 
 // --- Takim sayfasi ---
 let taps=0,tpOpen=false;
-const tdate=d=>new Date(d+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'short'});
+const tdate=d=>new Date(d+'T12:00:00').toLocaleDateString(EN?'en-GB':'tr-TR',{day:'numeric',month:'short'});
 function showTeam(id){
  const T=D.teams.find(x=>x.id===id);if(!T)return;
  tpId=id;favUI();
@@ -317,17 +336,17 @@ function showTeam(id){
  const ust=L.filter(m=>m.hg+m.ag>2.5).length, kg=L.filter(m=>m.hg>0&&m.ag>0).length;
  const cs=L.filter(m=>m.hc!=null).map(m=>m.h===T.name?m.hc:m.ac);
  const sv=k=>T.stats[k]&&T.stats[k].v!=null?T.stats[k].v:null;
- $('tps').innerHTML=n?`<div><b class="num">${ust}/${n}</b><span>2.5 Üst</span><em>Sezon %${sv('ust25')!=null?fmt(sv('ust25'),0):'–'}</em></div>
-<div><b class="num">${kg}/${n}</b><span>KG Var</span><em>Sezon %${sv('kg')!=null?fmt(sv('kg'),0):'–'}</em></div>
-<div><b class="num">${cs.length?fmt(cs.reduce((a,b)=>a+b,0)/cs.length,1):'–'}</b><span>Korner ort.</span><em>Sezon ${sv('korner')!=null?fmt(sv('korner'),1):'–'}</em></div>`:'';
- $('tpm').innerHTML=n?`<h3><span>Son ${n} maç</span><span>⚑ = korner</span></h3>`+L.map(m=>{
+ $('tps').innerHTML=n?`<div><b class="num">${ust}/${n}</b><span>${t('2.5 Üst')}</span><em>${EN?'Season':'Sezon'} ${sv('ust25')!=null?P(fmt(sv('ust25'),0)):'–'}</em></div>
+<div><b class="num">${kg}/${n}</b><span>${t('KG Var')}</span><em>${EN?'Season':'Sezon'} ${sv('kg')!=null?P(fmt(sv('kg'),0)):'–'}</em></div>
+<div><b class="num">${cs.length?fmt(cs.reduce((a,b)=>a+b,0)/cs.length,1):'–'}</b><span>${t('Korner ort.')}</span><em>${EN?'Season':'Sezon'} ${sv('korner')!=null?fmt(sv('korner'),1):'–'}</em></div>`:'';
+ $('tpm').innerHTML=n?`<h3><span>${EN?'Last '+n+' matches':'Son '+n+' maç'}</span><span>⚑ = ${EN?'corners':'korner'}</span></h3>`+L.map(m=>{
   const me=m.h===T.name, gf=me?m.hg:m.ag, ga=me?m.ag:m.hg, r=gf>ga?'W':gf<ga?'L':'D';
   const c=v=>v==null?'–':v;
   return `<div class="mt"><div class="md">${tdate(m.d)}</div><div class="mr">
-<span class="c num" title="Korner">${c(m.hc)}</span><span class="n hm${me?' me':''}">${esc(m.h)}</span>
+<span class="c num" title="${t('Korner')}">${c(m.hc)}</span><span class="n hm${me?' me':''}">${esc(m.h)}</span>
 <span class="s num ${r}">${m.hg} - ${m.ag}</span>
-<span class="n${me?'':' me'}">${esc(m.a)}</span><span class="c num" title="Korner">${c(m.ac)}</span></div></div>`}).join('')
- :'<p class="empty">Bu takımın maç listesi bir sonraki günlük güncellemeyle gelecek.</p>';
+<span class="n${me?'':' me'}">${esc(m.a)}</span><span class="c num" title="${t('Korner')}">${c(m.ac)}</span></div></div>`}).join('')
+ :'<p class="empty">'+t('Bu takımın maç listesi bir sonraki günlük güncellemeyle gelecek.')+'</p>';
  $('tp').scrollTop=0;$('tp').classList.add('on');
  if(!tpOpen){tpOpen=true;lockScroll(true);try{history.pushState({tp:1},'')}catch(e){}}
  $('tpback').focus({preventScroll:true});
@@ -337,7 +356,7 @@ function openTeam(id){
  taps++;
  if(taps%3===0){
   const ad=$('ad'),x=$('adx');let k=3;ad.classList.add('on');x.disabled=true;x.textContent=k;
-  const t=setInterval(()=>{k--;if(k>0)x.textContent=k;else{clearInterval(t);x.disabled=false;x.textContent='Geç ✕';x.focus()}},1000);
+  const t=setInterval(()=>{k--;if(k>0)x.textContent=k;else{clearInterval(t);x.disabled=false;x.textContent=t('Geç ✕');x.focus()}},1000);
   x.onclick=()=>{ad.classList.remove('on');showTeam(id)};
  } else showTeam(id);
 }
@@ -348,14 +367,14 @@ addEventListener('popstate',()=>closeTeam(true));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tpOpen&&!$('ad').classList.contains('on'))closeTeam(false)});
 
 // --- Otomatik guncelleme: ana ekrana eklenmis uygulama eski surumde kalmasin ---
-const VER='14';
+const VER='15';
 fetch('index.html?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER='(\w+)'/);if(m&&m[1]!==VER&&!sessionStorage.getItem('mv'+m[1])){try{sessionStorage.setItem('mv'+m[1],1)}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{});
 
 fetch('data/stats.json?'+Date.now()).then(r=>r.json()).then(d=>{
  D=d;
- $('upd').textContent=new Date(d.updated).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+ $('upd').textContent=new Date(d.updated).toLocaleDateString(EN?'en-GB':'tr-TR',{day:'numeric',month:'long',year:'numeric'});
  render();favUI();
-}).catch(()=>{$('pages').innerHTML='<p class="empty" style="flex:1">Veri yüklenemedi. Biraz sonra tekrar dene.</p>'});
+}).catch(()=>{$('pages').innerHTML='<p class="empty" style="flex:1">'+t('Veri yüklenemedi. Biraz sonra tekrar dene.')+'</p>'});
 }
 </script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
