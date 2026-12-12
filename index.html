@@ -133,6 +133,14 @@ html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
 .grp button[aria-pressed=true]{background:var(--panel);color:var(--pitch);box-shadow:0 1px 4px rgb(0 0 0/.12)}
 .tab{height:38px;font-size:16px;padding:0 14px}
 html[lang=en] .grp button{font-size:15px}
+.acct{padding:14px 0 6px;display:flex;flex-direction:column;gap:12px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:600 16px/1 inherit;font-family:inherit;cursor:pointer;width:100%}
+.gbtn svg{width:20px;height:20px}
+.acct .note{font-size:13px;color:var(--soft);text-align:center;line-height:1.45}
+.who{display:flex;align-items:center;gap:12px}
+.who img,.who .av{width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--chip);display:grid;place-items:center;font-weight:700;font-size:20px;color:var(--pitch)}
+.who b{display:block;font-size:17px}.who small{color:var(--soft);font-size:13px;word-break:break-all}
+.lout{height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:600;cursor:pointer;font-family:inherit}
 </style>
 </head>
 <body>
@@ -175,7 +183,7 @@ html[lang=en] .grp button{font-size:15px}
 <div class="sheet" id="sh-hesap" role="dialog" aria-modal="true" aria-label="Hesap"><div>
 <span class="grab" data-close aria-hidden="true"></span>
 <h2>Hesap</h2>
-<div class="opt"><span>Giriş yap / Kayıt ol<small>Ayarların ve favorilerin her cihazda</small></span><span class="soon">Yakında</span></div>
+<div id="acct" class="acct"></div>
 </div></div>
 <div class="tp" id="tp" role="dialog" aria-modal="true" aria-labelledby="tpn"><div class="in">
 <div class="tph"><button class="back" id="tpback" type="button" aria-label="Geri">‹</button><div style="min-width:0"><h2 id="tpn"></h2><small id="tpl"></small></div><button class="fav" id="tpfav" type="button" aria-pressed="false" aria-label="Favorilere ekle">☆</button></div>
@@ -183,6 +191,7 @@ html[lang=en] .grp button{font-size:15px}
 <div class="ml" id="tpm"></div>
 </div></div>
 <div class="ad" id="ad" role="dialog" aria-modal="true" aria-label="Reklam"><div><button type="button" id="adx" disabled>3</button><span style="font-size:13px;letter-spacing:.1em">REKLAM</span><span style="font-weight:400;font-size:13px">Burada tam ekran reklam görünecek</span></div></div>
+<script src="supabase.js?v=2.120.0"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -192,7 +201,7 @@ const DICT={'Son güncelleme':'Last updated','Takım ara (örn. Beşiktaş)':'Se
 'Gol':'Goals','Duran top':'Set pieces','Disiplin':'Discipline','Oyun':'Play',
 'Gol atma':'Goals scored','Gol yeme':'Goals conceded','1.5 Üst':'Over 1.5','2.5 Üst':'Over 2.5','3.5 Üst':'Over 3.5','2.5 Alt':'Under 2.5','KG':'BTTS','Gol yemeden':'Clean sheet','Golsüz':'Failed to score','Korner':'Corners','Penaltı':'Penalties','Kart':'Cards','Faul':'Fouls','Şut':'Shots','İsabetli şut':'Shots on target','Topla oynama':'Possession','Ofsayt':'Offsides',
 'gol / maç':'goals / match','yenen gol / maç':'conceded / match','maçların %':'of matches','korner / maç':'corners / match','penaltı / maç':'pens / match','kart / maç':'cards / match','faul / maç':'fouls / match','şut / maç':'shots / match','isabetli şut / maç':'on target / match','ortalama':'average','ofsayt / maç':'offsides / match',
-'Tüm ligler':'All leagues','Belçika Pro Lig':'Belgian Pro League','Kaldır':'Remove','Favorilerden çıkar':'Remove from favourites','Favorilerden çıkarıldı':'Removed from favourites','En fazla 3 favori takım seçebilirsin':'You can pick up to 3 favourite teams','★ Favorilere eklendi':'★ Added to favourites','Geç ✕':'Skip ✕','KG Var':'BTTS','Korner ort.':'Avg corners','Favori':'Favourite',
+'Tüm ligler':'All leagues','Belçika Pro Lig':'Belgian Pro League','Kaldır':'Remove','Google ile giriş yap':'Sign in with Google','Çıkış yap':'Log out','Giriş yapınca tahmin etkinliklerine katılabilecek, favorilerini her cihazda göreceksin.':'Sign in to join prediction events and keep your favourites on every device.','Giriş şu an kullanılamıyor. Biraz sonra tekrar dene.':'Sign-in is unavailable right now. Try again later.','Çıkış yapıldı':'Logged out','Hoş geldin':'Welcome','Favorilerden çıkar':'Remove from favourites','Favorilerden çıkarıldı':'Removed from favourites','En fazla 3 favori takım seçebilirsin':'You can pick up to 3 favourite teams','★ Favorilere eklendi':'★ Added to favourites','Geç ✕':'Skip ✕','KG Var':'BTTS','Korner ort.':'Avg corners','Favori':'Favourite',
 'Bu takımın maç listesi bir sonraki günlük güncellemeyle gelecek.':"This team's match list arrives with the next daily update.",'Veri yüklenemedi. Biraz sonra tekrar dene.':"Couldn't load data. Try again in a bit.",'Bu istatistik için henüz veri yok. Her gün yeni maçlar ekleniyor.':'No data for this stat yet. New matches are added every day.','Bu isimde takım yok. Şimdilik her ligin ilk 5 takımı listede.':'No team with that name. For now each league\'s top 5 teams are listed.'};
 const t=x=>EN&&DICT[x]!=null?DICT[x]:x;
 if(EN){document.documentElement.lang='en';
@@ -366,8 +375,37 @@ $('tpback').addEventListener('click',()=>closeTeam(false));
 addEventListener('popstate',()=>closeTeam(true));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tpOpen&&!$('ad').classList.contains('on'))closeTeam(false)});
 
+// --- Hesap: Supabase + Google ile giris ---
+const SB_URL='https://vkxgdaijxypeyyytetmp.supabase.co',SB_KEY='sb_publishable_v7lIDCoi46fAv_COEiYfSQ_DDhNSRzz';
+let sb=null,USER=null;
+try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){sb=null}
+const GSVG='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+function acctUI(){
+ const a=$('acct');
+ if(!sb){a.innerHTML='<p class="note">'+t('Giriş şu an kullanılamıyor. Biraz sonra tekrar dene.')+'</p>';return}
+ if(USER){
+  const m=USER.user_metadata||{},nm=m.full_name||m.name||USER.email||'',av=m.avatar_url||m.picture;
+  a.innerHTML=`<div class="who">${av?`<img src="${esc(av)}" alt="" referrerpolicy="no-referrer">`:`<span class="av">${esc(nm.slice(0,1).toUpperCase())}</span>`}<div><b>${esc(nm)}</b><small>${esc(USER.email||'')}</small></div></div><button type="button" class="lout" id="lout">${t('Çıkış yap')}</button>`;
+ } else {
+  a.innerHTML=`<button type="button" class="gbtn" id="glogin">${GSVG}${t('Google ile giriş yap')}</button><p class="note">${t('Giriş yapınca tahmin etkinliklerine katılabilecek, favorilerini her cihazda göreceksin.')}</p>`;
+ }
+}
+$('acct').addEventListener('click',async e=>{
+ if(!sb)return;
+ if(e.target.closest('#glogin')){e.target.closest('#glogin').disabled=true;try{sessionStorage.setItem('mlogin','1')}catch(x){}
+  const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+  if(error){toast(t('Giriş şu an kullanılamıyor. Biraz sonra tekrar dene.'));acctUI()}}
+ if(e.target.closest('#lout')){await sb.auth.signOut();toast(t('Çıkış yapıldı'))}
+});
+acctUI();
+if(sb){
+ const hi=()=>{let f=null;try{f=sessionStorage.getItem('mlogin');sessionStorage.removeItem('mlogin')}catch(x){}if(f&&USER){const m=USER.user_metadata||{};toast(t('Hoş geldin')+', '+String(m.full_name||m.name||'').split(' ')[0]+' 👋')}};
+ sb.auth.onAuthStateChange((ev,ses)=>{USER=ses?ses.user:null;acctUI();if(ev==='SIGNED_IN')hi()});
+ sb.auth.getSession().then(({data})=>{USER=data.session?data.session.user:null;acctUI();hi()});
+}
+
 // --- Otomatik guncelleme: ana ekrana eklenmis uygulama eski surumde kalmasin ---
-const VER='15';
+const VER='16';
 fetch('index.html?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER='(\w+)'/);if(m&&m[1]!==VER&&!sessionStorage.getItem('mv'+m[1])){try{sessionStorage.setItem('mv'+m[1],1)}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{});
 
 fetch('data/stats.json?'+Date.now()).then(r=>r.json()).then(d=>{
