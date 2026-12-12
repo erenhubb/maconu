@@ -121,7 +121,15 @@ for tid, t in T.items():
         "penalti": {"v": round(ts["pen"] / p, 2) if p else None, "n": p},
         "kg":     {"v": pct([m["gf"] > 0 and m["ga"] > 0 for m in sc]), "n": n},
         "ust25":  {"v": pct([m["gf"] + m["ga"] > 2.5 for m in sc]), "n": n},
-        "alt25":  {"v": pct([m["gf"] + m["ga"] < 2.5 for m in sc]), "n": n}},
+        "alt25":  {"v": pct([m["gf"] + m["ga"] < 2.5 for m in sc]), "n": n},
+        "ust15":  {"v": pct([m["gf"] + m["ga"] > 1.5 for m in sc]), "n": n},
+        "ust35":  {"v": pct([m["gf"] + m["ga"] > 3.5 for m in sc]), "n": n},
+        "cs":     {"v": pct([m["ga"] == 0 for m in sc]), "n": n},
+        "fts":    {"v": pct([m["gf"] == 0 for m in sc]), "n": n},
+        "sut":    {"v": avg([num(x.get("Total Shots")) for x in st]), "n": len(st)},
+        "isut":   {"v": avg([num(x.get("Shots on Goal")) for x in st]), "n": len(st)},
+        "faul":   {"v": avg([num(x.get("Fouls")) for x in st]), "n": len(st)},
+        "top":    {"v": avg([num(x.get("Ball Possession")) for x in st]), "n": len(st)}},
         "son10": [son(m) for m in sc[:10] if "h" in m]})
 
 total = sum(len(v) for v in F.values())
