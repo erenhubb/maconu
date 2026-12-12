@@ -259,8 +259,11 @@ body.vetk #grp,body.vetk #tabs,body.vetk .ctl,body.vetk #pages,body.vetk .wrap>.
 .dots i{width:8px;height:8px;border-radius:50%;flex:none}.dots .d2,.hrow .d2{background:#22A05A}.dots .d1,.hrow .d1{background:#E2B227}.dots .d0,.hrow .d0{background:#D9534F}
 .dleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--soft);padding:0 4px}.dleg span{display:inline-flex;align-items:center;gap:5px}.dleg i{width:8px;height:8px;border-radius:50%}
 .hrow{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid var(--line)}.hrow:first-of-type{border-top:0}
-.hrow .hm{flex:1;min-width:0}.hrow .hm b{display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hrow .hm small{display:block;font-size:12px;color:var(--soft);margin-top:3px}.hrow .hm small em{font-style:normal;font-weight:700;color:var(--ink)}
+.hrow .hm{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.hrow .ht{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;min-width:0}
+.hrow .ht .tn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrow .ht .hs{font:800 18px/1 'Barlow Condensed',sans-serif;min-width:16px;text-align:right}.hrow .ht.lo{color:var(--soft)}
+.hrow .hm small{display:block;font-size:12px;color:var(--soft);margin-top:2px;line-height:1.5}.hrow .hm small em{font-style:normal;font-weight:700;color:var(--ink)}
 .hrow .hp{min-width:44px;text-align:center;font:800 20px/1 'Barlow Condensed',sans-serif;color:#fff;border-radius:10px;padding:6px 8px}
 .hrow .hp.d0{color:#fff}.hrow .hp.d1{color:#2a2000}
 .lbr.me{background:color-mix(in srgb,var(--pitch) 12%,transparent);border-radius:12px}
@@ -848,7 +851,8 @@ function histUI(){
  const H=$('hist');if(!H)return;if(!USER||HIST===null){H.innerHTML='';return}
  const leg=`<div class="dleg"><span><i class="d2" style="background:#22A05A"></i>${t('Sonucu bildi')}</span><span><i style="background:#E2B227"></i>${t('Sadece kornerden puan')}</span><span><i style="background:#D9534F"></i>${t('Puan yok')}</span></div>`;
  const body=!HIST.length?`<p class="note">${t('Henüz sonuçlanan tahminin yok. Maç bitince burada göreceksin.')}</p>`:HIST.map(p=>{const e=p.events,c=dcode(p),hid=e.home_id||N2I[e.home.toLowerCase()],aid=e.away_id||N2I[e.away.toLowerCase()];
-  return `<div class="hrow"><div class="hm"><b>${lg(hid,e.home)}${esc(e.home)} <span style="color:var(--soft)">${e.home_goals}-${e.away_goals}</span> ${esc(e.away)}${lg(aid,e.away)}</b>
+  const tr=(id,n,g,o)=>`<div class="ht${g<o?' lo':''}">${lg(id,n)}<span class="tn">${esc(n)}</span><span class="hs">${g}</span></div>`;
+  return `<div class="hrow"><div class="hm">${tr(hid,e.home,e.home_goals,e.away_goals)}${tr(aid,e.away,e.away_goals,e.home_goals)}
 <small>${t('Tahmin')}: <em>${p.home_goals}-${p.away_goals} · ${p.corners}k</em> · ${t('Sonuç')}: <em>${e.home_goals}-${e.away_goals} · ${e.corners}k</em></small></div><span class="hp d${c}">+${p.points}</span></div>`}).join('');
  H.innerHTML=`<h2 class="evh">${t('Son tahminlerin')}</h2><div class="evc" style="gap:0;padding:6px 12px">${body}</div>${HIST.length?leg:''}`;
 }
@@ -928,7 +932,7 @@ $('evadm').addEventListener('click',async e=>{
 rulesUI();
 
 // --- Otomatik guncelleme: ana ekrana eklenmis uygulama eski surumde kalmasin ---
-const VER='36';
+const VER='37';
 fetch('index.html?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER='(\w+)'/);if(m&&m[1]!==VER&&!sessionStorage.getItem('mv'+m[1])){try{sessionStorage.setItem('mv'+m[1],1)}catch(e){}location.replace(location.pathname+'?v='+m[1])}else window.__spVer()}).catch(()=>window.__spVer());
 
 fetch('data/stats.json?'+Date.now()).then(r=>r.json()).then(d=>{
