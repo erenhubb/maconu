@@ -133,6 +133,7 @@ html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
 .grp button[aria-pressed=true]{background:var(--panel);color:var(--pitch);box-shadow:0 1px 4px rgb(0 0 0/.12)}
 .tab{height:38px;font-size:16px;padding:0 14px}
 html[lang=en] .grp button{font-size:15px}
+.nav-av{width:26px;height:26px;border-radius:50%;object-fit:cover}
 .acct{padding:14px 0 6px;display:flex;flex-direction:column;gap:12px}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:600 16px/1 inherit;font-family:inherit;cursor:pointer;width:100%}
 .gbtn svg{width:20px;height:20px}
@@ -140,6 +141,29 @@ html[lang=en] .grp button{font-size:15px}
 .who{display:flex;align-items:center;gap:12px}
 .who img,.who .av{width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--chip);display:grid;place-items:center;font-weight:700;font-size:20px;color:var(--pitch)}
 .who b{display:block;font-size:17px}.who small{color:var(--soft);font-size:13px;word-break:break-all}
+.f{display:flex;flex-direction:column;gap:10px}
+.f input{height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;padding:0 14px;-webkit-appearance:none;appearance:none;width:100%;box-sizing:border-box}
+.f input:focus{outline:3px solid var(--acc);outline-offset:1px}
+.pbtn{height:50px;border-radius:14px;border:none;background:var(--pitch);color:#fff;font:700 16px/1 inherit;font-family:inherit;cursor:pointer;width:100%}
+.pbtn:disabled,.gbtn:disabled{opacity:.6}
+.lnk{background:none;border:none;color:var(--pitch);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer;padding:6px;align-self:center}
+.seg2{display:grid;grid-template-columns:1fr 1fr;background:var(--chip);padding:4px;border-radius:12px;gap:4px}
+.seg2 button{height:40px;border:none;border-radius:9px;background:transparent;color:var(--soft);font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.seg2 button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.or{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px}.or::before,.or::after{content:'';flex:1;height:1px;background:var(--line)}
+.msg{font-size:14px;line-height:1.45;padding:10px 12px;border-radius:12px;background:var(--chip)}
+.msg.err{background:#fde8e8;color:#9b1c1c}:root[data-theme=dark] .msg.err{background:#3a1616;color:#ffb4b4}
+.avb{position:relative;border:none;background:none;padding:0;cursor:pointer;border-radius:50%;flex:none}
+.avb img,.avb .av{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--chip);display:grid;place-items:center;font-weight:700;font-size:24px;color:var(--pitch)}
+.avb i{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:var(--pitch);color:#fff;font-style:normal;font-size:13px;display:grid;place-items:center;border:2px solid var(--panel)}
+.un{display:flex;gap:8px}.un input{flex:1}.un button{height:48px;padding:0 16px;border-radius:12px;border:none;background:var(--pitch);color:#fff;font-weight:700;font-family:inherit;cursor:pointer}
+.adm{height:48px;border-radius:12px;border:1.5px solid var(--gold,#C9A227);background:transparent;color:var(--ink);font-weight:700;font-family:inherit;cursor:pointer}
+.scr{overflow-y:auto;max-height:62vh;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column}
+.ur{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.ur img,.ur .av{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--chip);display:grid;place-items:center;font-weight:700;color:var(--pitch);flex:none}
+.ur div{min-width:0;flex:1}.ur b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ur small{display:block;color:var(--soft);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--chip);color:var(--soft);flex:none}
+.sheet{padding-bottom:var(--kb,0px)}
 .lout{height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:600;cursor:pointer;font-family:inherit}
 </style>
 </head>
@@ -185,6 +209,11 @@ html[lang=en] .grp button{font-size:15px}
 <h2>Hesap</h2>
 <div id="acct" class="acct"></div>
 </div></div>
+<div class="sheet" id="sh-admin" role="dialog" aria-modal="true" aria-label="Kullanıcılar"><div>
+<span class="grab" data-close aria-hidden="true"></span>
+<h2 id="admh">Kullanıcılar</h2>
+<div class="scr" id="adml"></div>
+</div></div>
 <div class="tp" id="tp" role="dialog" aria-modal="true" aria-labelledby="tpn"><div class="in">
 <div class="tph"><button class="back" id="tpback" type="button" aria-label="Geri">‹</button><div style="min-width:0"><h2 id="tpn"></h2><small id="tpl"></small></div><button class="fav" id="tpfav" type="button" aria-pressed="false" aria-label="Favorilere ekle">☆</button></div>
 <div class="sum" id="tps"></div>
@@ -201,7 +230,7 @@ const DICT={'Son güncelleme':'Last updated','Takım ara (örn. Beşiktaş)':'Se
 'Gol':'Goals','Duran top':'Set pieces','Disiplin':'Discipline','Oyun':'Play',
 'Gol atma':'Goals scored','Gol yeme':'Goals conceded','1.5 Üst':'Over 1.5','2.5 Üst':'Over 2.5','3.5 Üst':'Over 3.5','2.5 Alt':'Under 2.5','KG':'BTTS','Gol yemeden':'Clean sheet','Golsüz':'Failed to score','Korner':'Corners','Penaltı':'Penalties','Kart':'Cards','Faul':'Fouls','Şut':'Shots','İsabetli şut':'Shots on target','Topla oynama':'Possession','Ofsayt':'Offsides',
 'gol / maç':'goals / match','yenen gol / maç':'conceded / match','maçların %':'of matches','korner / maç':'corners / match','penaltı / maç':'pens / match','kart / maç':'cards / match','faul / maç':'fouls / match','şut / maç':'shots / match','isabetli şut / maç':'on target / match','ortalama':'average','ofsayt / maç':'offsides / match',
-'Tüm ligler':'All leagues','Belçika Pro Lig':'Belgian Pro League','Kaldır':'Remove','Google ile giriş yap':'Sign in with Google','Çıkış yap':'Log out','Giriş yapınca tahmin etkinliklerine katılabilecek, favorilerini her cihazda göreceksin.':'Sign in to join prediction events and keep your favourites on every device.','Giriş şu an kullanılamıyor. Biraz sonra tekrar dene.':'Sign-in is unavailable right now. Try again later.','Çıkış yapıldı':'Logged out','Hoş geldin':'Welcome','Favorilerden çıkar':'Remove from favourites','Favorilerden çıkarıldı':'Removed from favourites','En fazla 3 favori takım seçebilirsin':'You can pick up to 3 favourite teams','★ Favorilere eklendi':'★ Added to favourites','Geç ✕':'Skip ✕','KG Var':'BTTS','Korner ort.':'Avg corners','Favori':'Favourite',
+'Tüm ligler':'All leagues','Belçika Pro Lig':'Belgian Pro League','Kaldır':'Remove',"E-posta ya da şifre yanlış.":"Wrong email or password.","Önce mailine gelen doğrulama linkine bas.":"Please click the confirmation link in your email first.","Çok fazla deneme oldu. Birkaç dakika bekleyip tekrar dene.":"Too many attempts. Wait a few minutes and try again.","Bu e-posta ile zaten hesap var. Giriş yapmayı dene.":"An account with this email already exists. Try logging in.","Şifre en az 8 karakter olmalı.":"Password must be at least 8 characters.","E-posta adresi geçersiz.":"Invalid email address.","Bir sorun oldu. Biraz sonra tekrar dene.":"Something went wrong. Try again later.","Yeni şifreni yaz.":"Enter your new password.","Yeni şifre (en az 8 karakter)":"New password (min 8 characters)","Şifreyi kaydet":"Save password","Profil fotoğrafını değiştir":"Change profile photo","E-posta":"Email","Kullanıcı adı":"Username","henüz seçmedin":"not chosen yet","örn. yusuf_10":"e.g. john_10","Kaydet":"Save","3-20 karakter: küçük harf, rakam, _ ve .":"3-20 characters: lowercase letters, numbers, _ and .","Kullanıcılar":"Users","Giriş yap":"Log in","Kayıt ol":"Sign up","veya":"or","Hesabının e-postasını yaz, şifre sıfırlama linki gönderelim.":"Enter your account email and we'll send a reset link.","Link gönder":"Send link","Girişe dön":"Back to log in","Kullanıcı adı (örn. yusuf_10)":"Username (e.g. john_10)","Şifre (en az 8 karakter)":"Password (min 8 characters)","Şifre":"Password","Şifremi unuttum":"Forgot password","Profil fotoğrafı güncellendi":"Profile photo updated","Bu dosya açılamadı. Başka bir fotoğraf dene.":"Couldn't open this file. Try another photo.","Kullanıcı adı 3-20 karakter olmalı: küçük harf, rakam, _ ve .":"Username must be 3-20 characters: lowercase letters, numbers, _ and .","Bu kullanıcı adı alınmış, başka bir tane dene.":"That username is taken, try another.","Neredeyse bitti! Mailine bir doğrulama linki gönderdik. Linke basınca hesabın açılacak. (Gelmezse gereksiz/spam klasörüne bak.)":"Almost done! We sent a confirmation link to your email. Click it to activate your account. (Check spam if it doesn't arrive.)","Mail gönderildi. Mailindeki linke basınca yeni şifreni belirleyebileceksin.":"Email sent. Click the link in it to set a new password.","Şifren değişti":"Password changed","Kullanıcı adın kaydedildi":"Username saved","Bu listeyi sadece yönetici görebilir.":"Only the admin can see this list.","kullanıcı adı yok":"no username","Kayıt":"Joined","Son giriş":"Last login","Onaysız":"Unconfirmed","Henüz kimse yok.":"No one yet.",'Google ile giriş yap':'Sign in with Google','Çıkış yap':'Log out','Giriş yapınca tahmin etkinliklerine katılabilecek, favorilerini her cihazda göreceksin.':'Sign in to join prediction events and keep your favourites on every device.','Giriş şu an kullanılamıyor. Biraz sonra tekrar dene.':'Sign-in is unavailable right now. Try again later.','Çıkış yapıldı':'Logged out','Hoş geldin':'Welcome','Favorilerden çıkar':'Remove from favourites','Favorilerden çıkarıldı':'Removed from favourites','En fazla 3 favori takım seçebilirsin':'You can pick up to 3 favourite teams','★ Favorilere eklendi':'★ Added to favourites','Geç ✕':'Skip ✕','KG Var':'BTTS','Korner ort.':'Avg corners','Favori':'Favourite',
 'Bu takımın maç listesi bir sonraki günlük güncellemeyle gelecek.':"This team's match list arrives with the next daily update.",'Veri yüklenemedi. Biraz sonra tekrar dene.':"Couldn't load data. Try again in a bit.",'Bu istatistik için henüz veri yok. Her gün yeni maçlar ekleniyor.':'No data for this stat yet. New matches are added every day.','Bu isimde takım yok. Şimdilik her ligin ilk 5 takımı listede.':'No team with that name. For now each league\'s top 5 teams are listed.'};
 const t=x=>EN&&DICT[x]!=null?DICT[x]:x;
 if(EN){document.documentElement.lang='en';
@@ -290,10 +319,10 @@ const openS=k=>{
 nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openS(b.dataset.s)});
 document.querySelectorAll('.sheet').forEach(x=>{
  const p=x.firstElementChild;p.tabIndex=-1;
- x.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
+ x.addEventListener('touchmove',e=>{if(e.target.closest('.scr'))return;if(e.cancelable)e.preventDefault()},{passive:false});
  x.addEventListener('click',e=>{if(e.target===x||e.target.closest('[data-close]'))openS('home')});
  let y0=null,dy=0,t0=0,drag=false;
- p.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;t0=e.timeStamp;drag=false});
+ p.addEventListener('pointerdown',e=>{if(e.target.closest('input,textarea,.scr')){y0=null;return}y0=e.clientY;dy=0;t0=e.timeStamp;drag=false});
  p.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);
   if(!drag&&dy>8){drag=true;p.classList.add('drag');try{p.setPointerCapture(e.pointerId)}catch(_){}}
   if(drag)p.style.transform=`translateY(${dy}px)`});
@@ -375,37 +404,117 @@ $('tpback').addEventListener('click',()=>closeTeam(false));
 addEventListener('popstate',()=>closeTeam(true));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tpOpen&&!$('ad').classList.contains('on'))closeTeam(false)});
 
-// --- Hesap: Supabase + Google ile giris ---
+// --- Hesap: Supabase (Google + e-posta), profil, yonetici ---
 const SB_URL='https://vkxgdaijxypeyyytetmp.supabase.co',SB_KEY='sb_publishable_v7lIDCoi46fAv_COEiYfSQ_DDhNSRzz';
-let sb=null,USER=null;
+let sb=null,USER=null,PROF=null,ADMIN=false,AMODE='login',AMSG=null,BUSY=false;
 try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){sb=null}
+const HERE=()=>location.origin+location.pathname;
+const UNRE=/^[a-z0-9_.]{3,20}$/;
 const GSVG='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
-function acctUI(){
- const a=$('acct');
+const errTr=e=>{const m=String(e&&e.message||e||'');
+ if(/Invalid login/i.test(m))return t('E-posta ya da şifre yanlış.');
+ if(/not confirmed/i.test(m))return t('Önce mailine gelen doğrulama linkine bas.');
+ if(/rate|too many|security purposes/i.test(m))return t('Çok fazla deneme oldu. Birkaç dakika bekleyip tekrar dene.');
+ if(/already registered|already exists/i.test(m))return t('Bu e-posta ile zaten hesap var. Giriş yapmayı dene.');
+ if(/password/i.test(m)&&/(6|8|characters|weak|short)/i.test(m))return t('Şifre en az 8 karakter olmalı.');
+ if(/email/i.test(m)&&/invalid/i.test(m))return t('E-posta adresi geçersiz.');
+ return t('Bir sorun oldu. Biraz sonra tekrar dene.')};
+const avHTML=(url,nm,cls)=>url?`<img src="${esc(url)}" alt="" referrerpolicy="no-referrer"${cls?` class="${cls}"`:''}>`:`<span class="av">${esc((nm||'?').slice(0,1).toUpperCase())}</span>`;
+const dname=()=>PROF&&PROF.username?'@'+PROF.username:((USER.user_metadata||{}).full_name||(USER.user_metadata||{}).name||USER.email||'');
+function navAv(){const b=nav.querySelector('[data-s=hesap]');const old=b.querySelector('img.nav-av');if(old)old.remove();const sv=b.querySelector('svg');
+ const url=USER&&PROF&&PROF.avatar_url;if(sv)sv.style.display=url?'none':'';if(url){const i=document.createElement('img');i.className='nav-av';i.src=url;i.alt='';i.referrerPolicy='no-referrer';b.prepend(i)}}
+function acctUI(){const a=$('acct'),keep={};a.querySelectorAll('form input[name]').forEach(i=>{keep[i.form.dataset.f+':'+i.name]=i.value});acctUI0();
+ a.querySelectorAll('form input[name]').forEach(i=>{const k=i.form.dataset.f+':'+i.name;if(k in keep&&k!=='un:un')i.value=keep[k]})}
+function acctUI0(){
+ const a=$('acct');navAv();
  if(!sb){a.innerHTML='<p class="note">'+t('Giriş şu an kullanılamıyor. Biraz sonra tekrar dene.')+'</p>';return}
+ const msg=AMSG?`<p class="msg${AMSG.err?' err':''}" role="${AMSG.err?'alert':'status'}">${esc(AMSG.text)}</p>`:'';
+ if(AMODE==='newpw'&&USER){
+  a.innerHTML=`<form class="f" data-f="newpw"><p class="note" style="text-align:left">${t('Yeni şifreni yaz.')}</p><input type="password" name="pw" autocomplete="new-password" minlength="8" required placeholder="${t('Yeni şifre (en az 8 karakter)')}">${msg}<button class="pbtn" ${BUSY?'disabled':''}>${t('Şifreyi kaydet')}</button></form>`;return}
  if(USER){
-  const m=USER.user_metadata||{},nm=m.full_name||m.name||USER.email||'',av=m.avatar_url||m.picture;
-  a.innerHTML=`<div class="who">${av?`<img src="${esc(av)}" alt="" referrerpolicy="no-referrer">`:`<span class="av">${esc(nm.slice(0,1).toUpperCase())}</span>`}<div><b>${esc(nm)}</b><small>${esc(USER.email||'')}</small></div></div><button type="button" class="lout" id="lout">${t('Çıkış yap')}</button>`;
- } else {
-  a.innerHTML=`<button type="button" class="gbtn" id="glogin">${GSVG}${t('Google ile giriş yap')}</button><p class="note">${t('Giriş yapınca tahmin etkinliklerine katılabilecek, favorilerini her cihazda göreceksin.')}</p>`;
- }
+  const m=USER.user_metadata||{},prov=(USER.app_metadata||{}).provider||'email';
+  a.innerHTML=`<div class="who"><button type="button" class="avb" id="avb" aria-label="${t('Profil fotoğrafını değiştir')}">${avHTML(PROF&&PROF.avatar_url,dname())}<i aria-hidden="true">✎</i></button><input type="file" id="avf" accept="image/*" hidden>
+<div style="min-width:0"><b>${esc(dname())}</b><small>${esc(USER.email||'')} · ${prov==='google'?'Google':t('E-posta')}</small></div></div>
+<form class="f" data-f="un"><label class="note" style="text-align:left" for="unin">${t('Kullanıcı adı')}${PROF&&PROF.username?'':' · <b style="color:var(--pitch)">'+t('henüz seçmedin')+'</b>'}</label>
+<div class="un"><input id="unin" name="un" value="${esc(PROF&&PROF.username||'')}" placeholder="${t('örn. yusuf_10')}" autocapitalize="none" autocomplete="username" spellcheck="false" maxlength="20"><button ${BUSY?'disabled':''}>${t('Kaydet')}</button></div>
+<small class="note" style="text-align:left">${t('3-20 karakter: küçük harf, rakam, _ ve .')}</small></form>
+${msg}${ADMIN?`<button type="button" class="adm" id="admb">👑 ${t('Kullanıcılar')}</button>`:''}
+<button type="button" class="lout" id="lout">${t('Çıkış yap')}</button>`;return}
+ const seg=`<div class="seg2" role="group"><button type="button" data-m="login" aria-pressed="${AMODE==='login'}">${t('Giriş yap')}</button><button type="button" data-m="signup" aria-pressed="${AMODE==='signup'}">${t('Kayıt ol')}</button></div>`;
+ const g=`<div class="or">${t('veya')}</div><button type="button" class="gbtn" id="glogin" ${BUSY?'disabled':''}>${GSVG}${t('Google ile giriş yap')}</button>`;
+ if(AMODE==='reset'){a.innerHTML=`<form class="f" data-f="reset"><p class="note" style="text-align:left">${t('Hesabının e-postasını yaz, şifre sıfırlama linki gönderelim.')}</p><input type="email" name="em" autocomplete="email" required placeholder="${t('E-posta')}">${msg}<button class="pbtn" ${BUSY?'disabled':''}>${t('Link gönder')}</button><button type="button" class="lnk" data-m="login">‹ ${t('Girişe dön')}</button></form>`;return}
+ if(AMODE==='signup'){a.innerHTML=seg+`<form class="f" data-f="signup"><input name="un" placeholder="${t('Kullanıcı adı (örn. yusuf_10)')}" autocapitalize="none" autocomplete="username" spellcheck="false" maxlength="20" required><input type="email" name="em" autocomplete="email" required placeholder="${t('E-posta')}"><input type="password" name="pw" autocomplete="new-password" minlength="8" required placeholder="${t('Şifre (en az 8 karakter)')}">${msg}<button class="pbtn" ${BUSY?'disabled':''}>${t('Kayıt ol')}</button></form>`+g;return}
+ a.innerHTML=seg+`<form class="f" data-f="login"><input type="email" name="em" autocomplete="email" required placeholder="${t('E-posta')}"><input type="password" name="pw" autocomplete="current-password" required placeholder="${t('Şifre')}">${msg}<button class="pbtn" ${BUSY?'disabled':''}>${t('Giriş yap')}</button><button type="button" class="lnk" data-m="reset">${t('Şifremi unuttum')}</button></form>`+g+`<p class="note">${t('Giriş yapınca tahmin etkinliklerine katılabilecek, favorilerini her cihazda göreceksin.')}</p>`;
 }
-$('acct').addEventListener('click',async e=>{
- if(!sb)return;
- if(e.target.closest('#glogin')){e.target.closest('#glogin').disabled=true;try{sessionStorage.setItem('mlogin','1')}catch(x){}
-  const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
-  if(error){toast(t('Giriş şu an kullanılamıyor. Biraz sonra tekrar dene.'));acctUI()}}
- if(e.target.closest('#lout')){await sb.auth.signOut();toast(t('Çıkış yapıldı'))}
+const setMsg=(text,err)=>{AMSG=text?{text,err:!!err}:null};
+async function loadProf(){
+ if(!USER){PROF=null;ADMIN=false;return}
+ try{let {data}=await sb.from('profiles').select('id,username,avatar_url').eq('id',USER.id).maybeSingle();
+  if(!data){await sb.from('profiles').insert({id:USER.id});data={id:USER.id,username:null,avatar_url:null}}
+  PROF=data;const r=await sb.rpc('is_admin');ADMIN=!!(r&&r.data)}catch(e){}
+}
+async function busy(fn){if(BUSY)return;BUSY=true;acctUI();try{await fn()}catch(e){setMsg(errTr(e),1)}BUSY=false;acctUI()}
+$('acct').addEventListener('click',e=>{
+ if(!sb)return;const m=e.target.closest('[data-m]');
+ if(m){AMODE=m.dataset.m;setMsg(null);acctUI();return}
+ if(e.target.closest('#glogin'))return busy(async()=>{try{sessionStorage.setItem('mlogin','1')}catch(x){}
+  const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:HERE()}});if(error)throw error});
+ if(e.target.closest('#lout'))return busy(async()=>{await sb.auth.signOut();AMODE='login';setMsg(null);toast(t('Çıkış yapıldı'))});
+ if(e.target.closest('#avb'))$('avf').click();
+ if(e.target.closest('#admb')){openS('admin');loadAdmin()}
 });
+$('acct').addEventListener('change',e=>{if(e.target.id!=='avf'||!e.target.files[0])return;const f=e.target.files[0];
+ busy(async()=>{setMsg(null);const blob=await shrink(f);
+  const path=USER.id+'/avatar.jpg';
+  const up=await sb.storage.from('avatars').upload(path,blob,{upsert:true,contentType:'image/jpeg',cacheControl:'60'});if(up.error)throw up.error;
+  const url=sb.storage.from('avatars').getPublicUrl(path).data.publicUrl+'?t='+Date.now();
+  const r=await sb.from('profiles').update({avatar_url:url}).eq('id',USER.id);if(r.error)throw r.error;
+  PROF.avatar_url=url;toast(t('Profil fotoğrafı güncellendi'))})});
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
+ im.onload=()=>{const S=320,c=document.createElement('canvas');c.width=c.height=S;const k=Math.min(im.naturalWidth,im.naturalHeight);
+  c.getContext('2d').drawImage(im,(im.naturalWidth-k)/2,(im.naturalHeight-k)/2,k,k,0,0,S,S);URL.revokeObjectURL(u);
+  c.toBlob(b=>b?ok(b):no(new Error('img')),'image/jpeg',0.85)};
+ im.onerror=()=>{URL.revokeObjectURL(u);no(new Error(t('Bu dosya açılamadı. Başka bir fotoğraf dene.')))};im.src=u})}
+$('acct').addEventListener('submit',e=>{e.preventDefault();if(!sb)return;const f=e.target,k=f.dataset.f,v=n=>(f.elements[n]?f.elements[n].value:'').trim();
+ if(k==='login')return busy(async()=>{setMsg(null);const {error}=await sb.auth.signInWithPassword({email:v('em'),password:f.elements.pw.value});if(error)throw error;try{sessionStorage.setItem('mlogin','1')}catch(x){}});
+ if(k==='signup')return busy(async()=>{setMsg(null);const un=v('un').toLowerCase();
+  if(!UNRE.test(un)){setMsg(t('Kullanıcı adı 3-20 karakter olmalı: küçük harf, rakam, _ ve .'),1);return}
+  const ex=await sb.from('profiles').select('id').eq('username',un).maybeSingle();if(ex.data){setMsg(t('Bu kullanıcı adı alınmış, başka bir tane dene.'),1);return}
+  const pw=f.elements.pw.value;if(pw.length<8){setMsg(t('Şifre en az 8 karakter olmalı.'),1);return}
+  const {data,error}=await sb.auth.signUp({email:v('em'),password:pw,options:{data:{username:un},emailRedirectTo:HERE()}});if(error)throw error;
+  if(!data.session){AMODE='login';setMsg(t('Neredeyse bitti! Mailine bir doğrulama linki gönderdik. Linke basınca hesabın açılacak. (Gelmezse gereksiz/spam klasörüne bak.)'))}
+  else{try{sessionStorage.setItem('mlogin','1')}catch(x){}}});
+ if(k==='reset')return busy(async()=>{const {error}=await sb.auth.resetPasswordForEmail(v('em'),{redirectTo:HERE()});if(error)throw error;setMsg(t('Mail gönderildi. Mailindeki linke basınca yeni şifreni belirleyebileceksin.'))});
+ if(k==='newpw')return busy(async()=>{const pw=f.elements.pw.value;if(pw.length<8){setMsg(t('Şifre en az 8 karakter olmalı.'),1);return}
+  const {error}=await sb.auth.updateUser({password:pw});if(error)throw error;AMODE='login';setMsg(null);toast(t('Şifren değişti'))});
+ if(k==='un')return busy(async()=>{const un=v('un').toLowerCase();setMsg(null);
+  if(!UNRE.test(un)){setMsg(t('Kullanıcı adı 3-20 karakter olmalı: küçük harf, rakam, _ ve .'),1);return}
+  if(PROF&&PROF.username===un)return;
+  const {error}=await sb.from('profiles').update({username:un}).eq('id',USER.id);
+  if(error){if(error.code==='23505'){setMsg(t('Bu kullanıcı adı alınmış, başka bir tane dene.'),1);return}throw error}
+  PROF.username=un;toast(t('Kullanıcı adın kaydedildi'))});
+});
+async function loadAdmin(){const L=$('adml');L.innerHTML='<p class="note">…</p>';
+ const {data,error}=await sb.rpc('admin_users');
+ if(error){L.innerHTML='<p class="note">'+t('Bu listeyi sadece yönetici görebilir.')+'</p>';return}
+ $('admh').textContent=t('Kullanıcılar')+' ('+data.length+')';
+ const dt=d=>d?new Date(d).toLocaleDateString(EN?'en-GB':'tr-TR',{day:'numeric',month:'short',year:'numeric'}):'–';
+ L.innerHTML=data.map(u=>`<div class="ur">${avHTML(u.avatar_url,u.username||u.email)}<div><b>${u.username?'@'+esc(u.username):'<span style="color:var(--soft)">'+t('kullanıcı adı yok')+'</span>'}</b><small>${esc(u.email||'')}</small><small>${t('Kayıt')}: ${dt(u.created_at)} · ${t('Son giriş')}: ${dt(u.last_sign_in_at)}</small></div><span class="tag">${u.provider==='google'?'Google':(u.confirmed?t('E-posta'):t('Onaysız'))}</span></div>`).join('')||'<p class="note">'+t('Henüz kimse yok.')+'</p>';
+}
+if(window.visualViewport){const kb=()=>{const v=visualViewport;document.documentElement.style.setProperty('--kb',Math.max(0,innerHeight-v.height-v.offsetTop)+'px')};visualViewport.addEventListener('resize',kb);visualViewport.addEventListener('scroll',kb)}
 acctUI();
 if(sb){
- const hi=()=>{let f=null;try{f=sessionStorage.getItem('mlogin');sessionStorage.removeItem('mlogin')}catch(x){}if(f&&USER){const m=USER.user_metadata||{};toast(t('Hoş geldin')+', '+String(m.full_name||m.name||'').split(' ')[0]+' 👋')}};
- sb.auth.onAuthStateChange((ev,ses)=>{USER=ses?ses.user:null;acctUI();if(ev==='SIGNED_IN')hi()});
- sb.auth.getSession().then(({data})=>{USER=data.session?data.session.user:null;acctUI();hi()});
+ const hi=()=>{let f=null;try{f=sessionStorage.getItem('mlogin');sessionStorage.removeItem('mlogin')}catch(x){}if(f&&USER)toast(t('Hoş geldin')+', '+dname()+' 👋')};
+ let last=null;
+ sb.auth.onAuthStateChange((ev,ses)=>{USER=ses?ses.user:null;
+  if(ev==='PASSWORD_RECOVERY'){AMODE='newpw';setMsg(null);setTimeout(()=>openS('hesap'),50)}
+  if(!USER&&AMODE==='newpw')AMODE='login';
+  const id=USER?USER.id:null;
+  if(id!==last){last=id;setTimeout(async()=>{await loadProf();acctUI();hi()},0)}else acctUI()});
 }
 
 // --- Otomatik guncelleme: ana ekrana eklenmis uygulama eski surumde kalmasin ---
-const VER='16';
+const VER='17';
 fetch('index.html?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER='(\w+)'/);if(m&&m[1]!==VER&&!sessionStorage.getItem('mv'+m[1])){try{sessionStorage.setItem('mv'+m[1],1)}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{});
 
 fetch('data/stats.json?'+Date.now()).then(r=>r.json()).then(d=>{
