@@ -616,10 +616,10 @@ function acctUI0(){
 <form class="f" data-f="un"><label class="note" style="text-align:left" for="unin">${t('Kullanıcı adı')}${PROF&&PROF.username?'':' · <b style="color:var(--pitch)">'+t('henüz seçmedin')+'</b>'}</label>
 <div class="un"><input id="unin" name="un" value="${esc(PROF&&PROF.username||'')}" placeholder="${t('örn. yusuf_10')}" autocapitalize="none" autocomplete="username" spellcheck="false" maxlength="20"${unLock?' disabled':''}><button ${BUSY||unLock?'disabled':''}>${UNCONF?t('Eminim'):t('Kaydet')}</button></div>
 <small class="note" style="text-align:left">${unLock?t('Kullanıcı adını şu tarihte tekrar değiştirebilirsin:')+' <b>'+unNext+'</b>':t('3-20 karakter: küçük harf, rakam, _ ve .')+' '+t('6 ayda sadece 1 kez değiştirilebilir.')}</small></form>
-${msg}${ADMIN?`<button type="button" class="adm" id="admb">👑 ${t('Kullanıcılar')}</button>`:''}
+${DELM?'':msg}${ADMIN?`<button type="button" class="adm" id="admb">👑 ${t('Kullanıcılar')}</button>`:''}
 <button type="button" class="lout" id="lout">${t('Çıkış yap')}</button>
 ${DELM?`<div class="delbox" role="group" aria-label="${t('Hesabı sil')}"><b>${t('Hesabını silmek üzeresin')}</b><p>${t('Bu işlem geri alınamaz. Profilin, fotoğrafın, tüm tahminlerin ve puanların kalıcı olarak silinir.')}</p>
-<form class="f" data-f="del"><input name="cf" placeholder="${t('Onaylamak için SİL yaz')}" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="dbtn" ${BUSY?'disabled':''}>${t('Hesabımı kalıcı olarak sil')}</button></form>
+<form class="f" data-f="del"><input name="cf" placeholder="${t('Onaylamak için SİL yaz')}" autocomplete="off" autocapitalize="characters" spellcheck="false">${msg}<button class="dbtn" ${BUSY?'disabled':''}>${t('Hesabımı kalıcı olarak sil')}</button></form>
 <button type="button" class="lnk" data-delx>${t('Vazgeç')}</button></div>`:(ADMIN?`<p class="note">${t('Yönetici hesabı siteden silinemez.')}</p>`:`<button type="button" class="delb" id="delb">${t('Hesabımı sil')}</button>`)}`;return}
  const seg=`<div class="seg2" role="group"><button type="button" data-m="login" aria-pressed="${AMODE==='login'}">${t('Giriş yap')}</button><button type="button" data-m="signup" aria-pressed="${AMODE==='signup'}">${t('Kayıt ol')}</button></div>`;
  const g=`<div class="or">${t('veya')}</div><button type="button" class="gbtn" id="glogin" ${BUSY?'disabled':''}>${GSVG}${t('Google ile giriş yap')}</button>`;
@@ -858,7 +858,7 @@ $('evadm').addEventListener('click',async e=>{
 rulesUI();
 
 // --- Otomatik guncelleme: ana ekrana eklenmis uygulama eski surumde kalmasin ---
-const VER='30';
+const VER='31';
 fetch('index.html?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER='(\w+)'/);if(m&&m[1]!==VER&&!sessionStorage.getItem('mv'+m[1])){try{sessionStorage.setItem('mv'+m[1],1)}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{});
 
 fetch('data/stats.json?'+Date.now()).then(r=>r.json()).then(d=>{
