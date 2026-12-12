@@ -105,6 +105,24 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-o
 .sheet>div.drag{transition:none}
 .sheet{transition:background .25s;touch-action:none;overscroll-behavior:contain}
 html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
+html[data-lt=ING]{--lt:#3D195B;--lt2:#7B2FBE}
+html[data-lt=ISP]{--lt:#D9241E;--lt2:#FF5A3C}
+html[data-lt=ITA]{--lt:#024494;--lt2:#1F7AE0}
+html[data-lt=ALM]{--lt:#C8101E;--lt2:#EE3F4A}
+html[data-lt=FRA]{--lt:#1C2B4A;--lt2:#4A6FA5}
+html[data-lt=TUR]{--lt:#E30A17;--lt2:#F7712A}
+html[data-lt=HOL]{--lt:#E86A00;--lt2:#FFA33A}
+html[data-lt=POR]{--lt:#00539B;--lt2:#00A3E0}
+html[data-lt=BEL]{--lt:#C99A00;--lt2:#FFD23F}
+html[data-lt=ING2]{--lt:#13234D;--lt2:#4E8FD9}
+html[data-lt=UCL]{--lt:#0A3A8C;--lt2:#1B66D6}
+html[data-lt=UEL]{--lt:#E8590C;--lt2:#FF8A3D}
+html[data-lt=UECL]{--lt:#00897B;--lt2:#2BC4AE}
+html[data-lt]:not([data-theme=dark]) body:not(.vetk){background:linear-gradient(180deg,color-mix(in srgb,var(--lt2) 17%,var(--bg)) 0,color-mix(in srgb,var(--lt2) 7%,var(--bg)) 320px,var(--bg) 760px) no-repeat,var(--bg)}
+html[data-lt]:not([data-theme=dark]) body:not(.vetk)::before{content:'';position:fixed;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--lt),var(--lt2));z-index:20;pointer-events:none}
+html[data-lt]:not([data-theme=dark]) body:not(.vetk) .ligb{border-color:var(--lt2);box-shadow:0 0 0 3px color-mix(in srgb,var(--lt2) 18%,transparent)}
+html[data-lt]:not([data-theme=dark]) body:not(.vetk) .grp{background:color-mix(in srgb,var(--lt2) 10%,var(--chip))}
+
 .sheet:not(.up){background:rgb(0 0 0 / 0)}
 @media (prefers-reduced-motion:reduce){.sheet>div,.sheet{transition:none}}
 
@@ -403,6 +421,7 @@ $('grp').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b
 const LIGID={ING:39,ISP:140,ITA:135,ALM:78,FRA:61,TUR:203,HOL:88,POR:94,BEL:144,ING2:40,UCL:2,UEL:3,UECL:848};
 const llg=c=>c==='all'?'<span class="llg all" aria-hidden="true">🌍</span>':`<span class="llg" aria-hidden="true"><img src="https://media.api-sports.io/football/leagues/${LIGID[c]}.png" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"></span>`;
 function ligUI(){
+ if(lig==='all')delete document.documentElement.dataset.lt;else document.documentElement.dataset.lt=lig;
  $('ligb').innerHTML=llg(lig)+`<span class="nm">${esc(lig==='all'?t('Tüm ligler'):LN(lig))}</span><span class="chev" aria-hidden="true">▾</span>`;
  const it=c=>`<button type="button" class="lgi" data-l="${c}" aria-current="${lig===c}">${llg(c)}<span class="nm">${esc(c==='all'?t('Tüm ligler'):LN(c))}</span><span class="ck" aria-hidden="true">✓</span></button>`;
  $('ligl').innerHTML=it('all')+Object.keys(LIGS).map(it).join('')+`<div class="lgh">${t('Avrupa kupaları')}</div>`+Object.keys(EURO).map(it).join('');
@@ -817,7 +836,7 @@ $('evadm').addEventListener('click',async e=>{
 rulesUI();
 
 // --- Otomatik guncelleme: ana ekrana eklenmis uygulama eski surumde kalmasin ---
-const VER='27';
+const VER='28';
 fetch('index.html?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER='(\w+)'/);if(m&&m[1]!==VER&&!sessionStorage.getItem('mv'+m[1])){try{sessionStorage.setItem('mv'+m[1],1)}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{});
 
 fetch('data/stats.json?'+Date.now()).then(r=>r.json()).then(d=>{
