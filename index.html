@@ -323,9 +323,25 @@ body.vetk #grp,body.vetk #tabs,body.vetk .ctl,body.vetk #pages,body.vetk .wrap>.
 .dbtn{height:48px;border-radius:12px;border:none;background:#c0392b;color:#fff;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}
 .dbtn:disabled{opacity:.6}
 .lout{height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:600;cursor:pointer;font-family:inherit}
+#splash{position:fixed;inset:0;z-index:9999;background:#1E8A4C;display:grid;place-items:center;transition:opacity .35s ease}
+#splash.out{opacity:0;pointer-events:none}
+.sp-w{display:flex;align-items:baseline;font:700 min(19vw,92px)/1 'Barlow Condensed',sans-serif;color:#fff;letter-spacing:.005em}
+.sp-m{display:inline-block;width:.829em;height:.55em;margin-right:.035em;position:relative;top:.012em;background:#fff;-webkit-mask:url(icons/m-mask.png) center/contain no-repeat;mask:url(icons/m-mask.png) center/contain no-repeat;opacity:0;transform:scale(.7)}
+.sp-t{display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;opacity:0;vertical-align:baseline}
+#splash.go .sp-m{animation:spM .38s cubic-bezier(.2,.8,.2,1.15) forwards}
+#splash.go .sp-t{animation:spT .45s cubic-bezier(.3,.7,.2,1) .38s forwards}
+@keyframes spM{to{opacity:1;transform:none}}
+@keyframes spT{to{max-width:3.2em;opacity:1}}
+@media (prefers-reduced-motion:reduce){#splash.go .sp-m,#splash.go .sp-t{animation:none;opacity:1;transform:none;max-width:3.2em}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="sp-w"><i class="sp-m"></i><span class="sp-t">aconu</span></div></div>
+<script>(function(){var s=document.getElementById('splash'),seen=false;try{seen=!!sessionStorage.getItem('maconu-sp');sessionStorage.setItem('maconu-sp','1')}catch(e){}
+if(seen){s.remove();return}
+var go=function(){if(s.classList.contains('go'))return;s.classList.add('go');var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove()},380)},rm?650:1150)};
+if(document.fonts&&document.fonts.load){document.fonts.load("700 64px 'Barlow Condensed'").then(go,go)}setTimeout(go,550)})()</script>
 <div class="wrap">
 <header class="hd">
 <h1 aria-label="maconu"><i class="wm-m" aria-hidden="true"></i>ac<span>onu</span></h1>
@@ -884,7 +900,7 @@ $('evadm').addEventListener('click',async e=>{
 rulesUI();
 
 // --- Otomatik guncelleme: ana ekrana eklenmis uygulama eski surumde kalmasin ---
-const VER='33';
+const VER='34';
 fetch('index.html?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER='(\w+)'/);if(m&&m[1]!==VER&&!sessionStorage.getItem('mv'+m[1])){try{sessionStorage.setItem('mv'+m[1],1)}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{});
 
 fetch('data/stats.json?'+Date.now()).then(r=>r.json()).then(d=>{
