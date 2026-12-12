@@ -7,6 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="description" content="maconu uygulamasının gizlilik politikası: hangi bilgileri topluyoruz, nasıl kullanıyoruz ve nasıl silebilirsiniz.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6faf7;--panel:#fff;--ink:#14261b;--soft:#5b6f63;--line:#dbe7df;--pitch:#1f8a4c}
 @media (prefers-color-scheme:dark){:root{--bg:#0c1510;--panel:#14201a;--ink:#e6efe9;--soft:#9db3a6;--line:#24352b;--pitch:#3fbf74}}
@@ -14,7 +15,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-
 .wrap{max-width:720px;margin:0 auto;padding:24px 18px 60px}
 a{color:var(--pitch)}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.logo{font:800 30px/1 system-ui,sans-serif;text-decoration:none;color:var(--ink);letter-spacing:-.5px}.logo span{color:var(--pitch)}
+.logo{font:700 32px/1 'Barlow Condensed',system-ui,sans-serif;text-decoration:none;color:var(--ink);white-space:nowrap}.logo span{color:var(--pitch)}
+.wm-m{display:inline-block;width:.829em;height:.55em;margin-right:.035em;position:relative;top:.012em;background:var(--pitch);-webkit-mask:url(icons/m-mask.png) center/contain no-repeat;mask:url(icons/m-mask.png) center/contain no-repeat}
 .lang{font-size:14px;font-weight:600}
 h1{font-size:28px;line-height:1.2;margin:8px 0 4px}
 .up{color:var(--soft);font-size:14px;margin:0 0 20px}
@@ -27,7 +29,7 @@ ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
 </head>
 <body>
 <div class="wrap">
-<div class="top"><a class="logo" href="./"><span>mac</span>onu</a><a class="lang" href="#en">English</a></div>
+<div class="top"><a class="logo" href="./" aria-label="maconu"><i class="wm-m" aria-hidden="true"></i><span>ac</span>onu</a><a class="lang" href="#en">English</a></div>
 
 <h1>Gizlilik Politikası</h1>
 <p class="up">Son güncelleme: 13 Aralık 2026</p>
