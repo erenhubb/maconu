@@ -26,11 +26,10 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-o
 .ligb{flex:1 1 180px;min-width:0;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);padding:0 12px;font:600 15px/1 inherit;font-family:inherit;display:flex;align-items:center;gap:10px;cursor:pointer;text-align:left}
 .ligb span.nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ligb .chev{color:var(--soft);font-size:13px}
-.llg{width:26px;height:26px;flex:none;display:grid;place-items:center}
+.llg{width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center}
 .llg{background:#fff;border-radius:8px;box-shadow:0 0 0 1px var(--line);padding:3px;box-sizing:border-box;overflow:hidden}
-.llg img{width:100%;height:100%;object-fit:contain;display:block}
+.llg img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
 .llg img[src$="/61.png"]{transform:scale(1.75)}
-.llg img[src$="/203.png"]{transform:scale(1.3)}
 .llg img[src$="/144.png"]{transform:scale(1.25)}
 .llg.all{background:var(--chip);color:var(--pitch);font-size:15px;box-shadow:none}
 
@@ -813,7 +812,7 @@ $('evadm').addEventListener('click',async e=>{
 rulesUI();
 
 // --- Otomatik guncelleme: ana ekrana eklenmis uygulama eski surumde kalmasin ---
-const VER='24';
+const VER='25';
 fetch('index.html?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER='(\w+)'/);if(m&&m[1]!==VER&&!sessionStorage.getItem('mv'+m[1])){try{sessionStorage.setItem('mv'+m[1],1)}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{});
 
 fetch('data/stats.json?'+Date.now()).then(r=>r.json()).then(d=>{
