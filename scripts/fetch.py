@@ -8,6 +8,8 @@ SEASON = int(os.environ.get("SEASON", "2024"))
 BUDGET = int(os.environ.get("BUDGET", "90"))
 LEAGUES = {39: "ING", 140: "ISP", 135: "ITA", 78: "ALM", 61: "FRA",
            203: "TUR", 88: "HOL", 94: "POR", 144: "BEL", 40: "ING2"}
+# Avrupa kupalari: ayri siralama, lig siralamalarina karismaz
+EURO = {2: "UCL", 3: "UEL", 848: "UECL"}
 CACHE, OUT = "data/cache.json", "data/stats.json"
 used = 0
 
@@ -43,6 +45,7 @@ c = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
 if c.get("season") != SEASON:
     c = {"season": SEASON, "teams": {}, "fixtures": {}, "fxstats": {}}
 T, F, S = c["teams"], c["fixtures"], c["fxstats"]
+E = c.setdefault("euro", {})
 
 try:
     # 1) Her ligin ilk 5 takimi (puan durumu)
@@ -76,16 +79,53 @@ try:
                          "hg": hg, "ag": ag,
                          "gf": hg if home else ag, "ga": ag if home else hg})
         F[tid] = sorted(rows, key=lambda m: m["date"], reverse=True)
-    # 4) Mac istatistikleri: once her takimin en yeni maclari, sirayla
-    depth = 0
-    while True:
-        todo = [F[tid][depth]["id"] for tid in F if depth < len(F[tid]) and str(F[tid][depth]["id"]) not in S]
-        if not todo and all(depth >= len(v) for v in F.values()):
-            break
-        for fid in dict.fromkeys(todo):
-            st = get(f"/fixtures/statistics?fixture={fid}")
-            S[str(fid)] = {str(tm["team"]["id"]): {x["type"]: x["value"] for x in tm["statistics"]} for tm in st}
-        depth += 1
+    # 3b) Avrupa kupalari: bitmis maclar (lig asamasi ve sonrasi; eleme turlari haric)
+    for lid, code in EURO.items():
+        if code in E and E[code].get("fx"):
+            continue
+        fx = get(f"/fixtures?league={lid}&season={SEASON}&status=FT-AET-PEN")
+        ls = [x["fixture"]["date"] for x in fx if str(x["league"].get("round", "")).startswith("League Stage")]
+        start = min(ls) if ls else ""
+        rows = []
+        for x in fx:
+            if x["fixture"]["date"] < start:
+                continue
+            rows.append({"id": x["fixture"]["id"], "date": x["fixture"]["date"],
+                         "hid": x["teams"]["home"]["id"], "aid": x["teams"]["away"]["id"],
+                         "h": x["teams"]["home"]["name"], "a": x["teams"]["away"]["name"],
+                         "hg": x["goals"]["home"], "ag": x["goals"]["away"]})
+        E[code] = {"lid": lid, "fx": sorted(rows, key=lambda m: m["date"], reverse=True), "ts": {}}
+    # 3c) Avrupa: takim sezon toplamlari (kart, penalti) - bir kerelik
+    for code, ec in E.items():
+        ids = {str(m["hid"]) for m in ec["fx"]} | {str(m["aid"]) for m in ec["fx"]}
+        for tid in sorted(ids):
+            if tid in ec["ts"]:
+                continue
+            s2 = get(f"/teams/statistics?league={ec['lid']}&season={SEASON}&team={tid}")
+            cards = lambda k: sum(int(v.get("total") or 0) for v in (s2["cards"][k] or {}).values())
+            ec["ts"][tid] = {"played": s2["fixtures"]["played"]["total"] or 0,
+                             "yellow": cards("yellow"), "red": cards("red"),
+                             "pen": s2["penalty"]["total"] or 0}
+    # 4) Mac istatistikleri: lig ve Avrupa kuyruklari sirayla (biri digerini bekletmesin)
+    lq = []
+    mx = max([len(v) for v in F.values()] or [0])
+    for depth in range(mx):
+        for tid in F:
+            if depth < len(F[tid]) and str(F[tid][depth]["id"]) not in S:
+                lq.append(F[tid][depth]["id"])
+    eq = []
+    for code in E:
+        eq += [m for m in E[code]["fx"] if str(m["id"]) not in S]
+    eq = [m["id"] for m in sorted(eq, key=lambda m: m["date"], reverse=True)]
+    queue = []
+    for i in range(max(len(lq), len(eq))):
+        if i < len(lq): queue.append(lq[i])
+        if i < len(eq): queue.append(eq[i])
+    for fid in dict.fromkeys(queue):
+        if str(fid) in S:
+            continue
+        st = get(f"/fixtures/statistics?fixture={fid}")
+        S[str(fid)] = {str(tm["team"]["id"]): {x["type"]: x["value"] for x in tm["statistics"]} for tm in st}
 except Stop as e:
     print("Durdu:", e)
 
@@ -104,15 +144,12 @@ def son(m):
     return {"d": m["date"][:10], "h": m["h"], "a": m["a"], "hg": m["hg"], "ag": m["ag"],
             "hc": None if not x else int(num(hc)), "ac": None if not x else int(num(ac))}
 
-out = []
-for tid, t in T.items():
-    ms = F.get(tid, [])
+def team_out(tid, name, lc, ms, ts):
     sc = [m for m in ms if m["gf"] is not None and m["ga"] is not None]
     st = [S[str(m["id"])][tid] for m in ms if str(m["id"]) in S and tid in S[str(m["id"])]]
-    ts = t.get("ts", {})
     p = ts.get("played") or 0
     n = len(sc)
-    out.append({"id": int(tid), "name": t["name"], "lc": t["lc"], "played": n, "stats": {
+    return {"id": int(tid), "name": name, "lc": lc, "played": n, "stats": {
         "gol":    {"v": avg([m["gf"] for m in sc]), "n": n},
         "yenen":  {"v": avg([m["ga"] for m in sc]), "n": n},
         "korner": {"v": avg([num(x.get("Corner Kicks")) for x in st]), "n": len(st)},
@@ -130,11 +167,27 @@ for tid, t in T.items():
         "isut":   {"v": avg([num(x.get("Shots on Goal")) for x in st]), "n": len(st)},
         "faul":   {"v": avg([num(x.get("Fouls")) for x in st]), "n": len(st)},
         "top":    {"v": avg([num(x.get("Ball Possession")) for x in st]), "n": len(st)}},
-        "son10": [son(m) for m in sc[:10] if "h" in m]})
+        "son10": [son(m) for m in sc[:10] if "h" in m]}
+
+out = [team_out(tid, t["name"], t["lc"], F.get(tid, []), t.get("ts", {})) for tid, t in T.items()]
+
+comps = {}
+for code, ec in E.items():
+    names, per = {}, {}
+    for m in ec["fx"]:
+        for side, oth in (("h", "a"), ("a", "h")):
+            tid = str(m[side + "id"])
+            names[tid] = m[side]
+            g1, g2 = m[side + "g"], m[oth + "g"]
+            per.setdefault(tid, []).append(dict(m, gf=g1, ga=g2))
+    teams = [team_out(tid, names[tid], code, per[tid], ec["ts"].get(tid, {})) for tid in per]
+    done_e = sum(1 for m in ec["fx"] if str(m["id"]) in S)
+    comps[code] = {"progress": {"mac_istatistik": done_e, "toplam": len(ec["fx"])}, "teams": teams}
 
 total = sum(len(v) for v in F.values())
 done = sum(1 for v in F.values() for m in v if str(m["id"]) in S)
 json.dump({"season": SEASON, "updated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
-           "progress": {"mac_istatistik": done, "toplam": total}, "teams": out},
+           "progress": {"mac_istatistik": done, "toplam": total}, "teams": out, "comps": comps},
           open(OUT, "w"), ensure_ascii=False, indent=1)
-print(f"Istek: {used} | takim: {len(T)} | mac istatistigi: {done}/{total}")
+print(f"Istek: {used} | takim: {len(T)} | mac istatistigi: {done}/{total} | avrupa: " +
+      ", ".join(f"{k} {v['progress']['mac_istatistik']}/{v['progress']['toplam']} ({len(v['teams'])} takim)" for k, v in comps.items()))
