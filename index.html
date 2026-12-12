@@ -231,16 +231,19 @@ function render(){
 <p class="lgavg">${info}</p>
 ${rows.length?(()=>{const R=(T,i,pin)=>{const s=T.stats[S.id];return `<div class="row${i<3?' top':''}${i===0?' r1':''}${pin?' pin':''}" data-id="${T.id}" role="button" tabindex="0"><span class="rk">${i+1}</span><div><div class="tm">${FAV.includes(T.id)?'<span class="st" aria-label="Favori">★</span>':''}${esc(T.name)}</div><div class="meta">${esc(LIGS[T.lc]||T.lc)} · ${s.n} maç</div></div><div class="val num">${S.pct?'%':''}${fmt(s.v,S.d)}<small>${S.bir}</small></div><div class="bar"><i style="width:${Math.round(s.v/mx*100)}%"></i></div></div>`};const pins=Q?[]:rows.map((T,i)=>[T,i]).filter(([T])=>FAV.includes(T.id));const shown=rows.map((T,i)=>[T,i]).filter(([T])=>!Q||norm(T.name).includes(Q));return (pins.length?pins.map(([T,i])=>R(T,i,1)).join('')+'<div class="pinsep"></div>':'')+(shown.length?shown.map(([T,i])=>R(T,i,0)).join(''):'<p class="empty">Bu isimde takım yok. Şimdilik her ligin ilk 5 takımı listede.</p>')})():'<p class="empty">Bu istatistik için henüz veri yok. Her gün yeni maçlar ekleniyor.</p>'}
 </section>`}).join('');
- const p=$('pages');p.style.scrollBehavior='auto';p.scrollLeft=cur*step();p.style.scrollBehavior='';
+ if(prog!==null)endProg();const p=$('pages');p.style.scrollBehavior='auto';p.scrollLeft=cur*step();p.style.scrollBehavior='';
 }
 function step(){const p=$('pages');return p.clientWidth+14}
 function setTab(i){if(i===cur&&$('tabs').children[i].getAttribute('aria-selected')==='true')return;cur=i;const t=$('tabs');[...t.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));const b=t.children[i];t.scrollTo({left:b.offsetLeft-(t.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}
-function go(i){i=Math.max(0,Math.min(STATS.length-1,i));setTab(i);$('pages').scrollTo({left:i*step(),behavior:'smooth'})}
+let prog=null,progT=0;
+function endProg(){prog=null;clearTimeout(progT);$('pages').style.scrollSnapType=''}
+function go(i){i=Math.max(0,Math.min(STATS.length-1,i));if(i===cur&&prog===null)return;setTab(i);const p=$('pages');prog=i;clearTimeout(progT);progT=setTimeout(endProg,900);p.style.scrollSnapType='none';p.scrollTo({left:i*step(),behavior:'smooth'})}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)go([...$('tabs').children].indexOf(b))});
 $('prev').addEventListener('click',()=>go(cur-1));
 $('next').addEventListener('click',()=>go(cur+1));
 document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
-let raf=0;$('pages').addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const i=Math.round($('pages').scrollLeft/step());if(i!==cur&&i>=0&&i<STATS.length)setTab(i)})},{passive:true});
+$('pages').addEventListener('touchstart',()=>{if(prog!==null)endProg()},{passive:true});
+let raf=0;$('pages').addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(prog!==null){if(Math.abs($('pages').scrollLeft-prog*step())<2)endProg();return}const i=Math.round($('pages').scrollLeft/step());if(i!==cur&&i>=0&&i<STATS.length)setTab(i)})},{passive:true});
 $('lig').addEventListener('change',e=>{lig=e.target.value;if(D)render()});
 document.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>{ord=b.dataset.o;document.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(D)render()}));
 
@@ -345,7 +348,7 @@ addEventListener('popstate',()=>closeTeam(true));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tpOpen&&!$('ad').classList.contains('on'))closeTeam(false)});
 
 // --- Otomatik guncelleme: ana ekrana eklenmis uygulama eski surumde kalmasin ---
-const VER='13';
+const VER='14';
 fetch('index.html?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER='(\w+)'/);if(m&&m[1]!==VER&&!sessionStorage.getItem('mv'+m[1])){try{sessionStorage.setItem('mv'+m[1],1)}catch(e){}location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{});
 
 fetch('data/stats.json?'+Date.now()).then(r=>r.json()).then(d=>{
