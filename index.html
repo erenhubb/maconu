@@ -528,7 +528,7 @@ const ALL=[
 ];
 const GROUPS=[['tablo','Tablo'],['gol','Gol'],['duran','Duran top'],['dis','Disiplin'],['oyun','Oyun']].map(([k,v])=>[k,t(v)]);
 ALL.forEach(S=>{S.ad=t(S.ad);S.bir=t(S.bir)});for(const k in LIGS)LIGS[k]=t(LIGS[k]);
-let GRP='tablo',STATS=ALL.filter(s=>s.g===GRP);document.body.classList.add('gtab');
+let GRP='gol',STATS=ALL.filter(s=>s.g===GRP);
 let D=null,ord='desc',lig='all',cur=0,PG=0,LENS=[];const PS=50;
 const EURO={UCL:'Şampiyonlar Ligi',UEL:'Avrupa Ligi',UECL:'Konferans Ligi'};
 const LN=c=>LIGS[c]||(EURO[c]?t(EURO[c]):c);
@@ -545,9 +545,10 @@ const lg=(id,name,cls)=>{const u=id?LOGO(id):XL[name];return `<span class="lg${c
 
 function buildTabs(){$('tabs').innerHTML=STATS.map((S,i)=>`<button class="tab" type="button" role="tab" aria-selected="${i===0}">${S.ad}</button>`).join('');$('tabs').scrollLeft=0}
 buildTabs();
-$('grp').innerHTML=GROUPS.map(([k,v])=>`<button type="button" data-g="${k}" aria-pressed="${k===GRP}">${v}</button>`).join('');
-$('grp').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b||b.dataset.g===GRP)return;GRP=b.dataset.g;STATS=ALL.filter(s=>s.g===GRP);document.body.classList.toggle('gtab',GRP==='tablo');
- $('grp').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cur=0;PG=0;buildTabs();if(D)render();$('pages').scrollLeft=0});
+function grpUI(){$('grp').innerHTML=GROUPS.filter(([k])=>k!=='tablo'||lig!=='all').map(([k,v])=>`<button type="button" data-g="${k}" aria-pressed="${k===GRP}">${v}</button>`).join('')}
+function setGrp(g){GRP=g;STATS=ALL.filter(s=>s.g===GRP);document.body.classList.toggle('gtab',GRP==='tablo');grpUI();cur=0;PG=0;buildTabs();$('pages').scrollLeft=0}
+grpUI();
+$('grp').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b||b.dataset.g===GRP)return;setGrp(b.dataset.g);if(D)render()});
 const LIGID={ING:39,ISP:140,ITA:135,ALM:78,FRA:61,TUR:203,HOL:88,POR:94,BEL:144,ING2:40,UCL:2,UEL:3,UECL:848};
 const llg=c=>c==='all'?'<span class="llg all" aria-hidden="true">🌍</span>':`<span class="llg" aria-hidden="true"><img src="https://media.api-sports.io/football/leagues/${LIGID[c]}.png" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"></span>`;
 function ligUI(){
@@ -634,7 +635,7 @@ document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if
 $('pages').addEventListener('touchstart',()=>{if(prog!==null)endProg()},{passive:true});
 let raf=0;$('pages').addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(prog!==null){if(Math.abs($('pages').scrollLeft-prog*step())<2)endProg();return}const i=Math.round($('pages').scrollLeft/step());if(i!==cur&&i>=0&&i<STATS.length)setTab(i)})},{passive:true});
 $('ligb').addEventListener('click',()=>{ligUI();openS('lig')});
-$('ligl').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lig=b.dataset.l;PG=0;ligUI();openS('home');if(D)render()});
+$('ligl').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lig=b.dataset.l;PG=0;setGrp(lig==='all'?'gol':'tablo');ligUI();openS('home');if(D)render()});
 document.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>{ord=b.dataset.o;PG=0;document.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(D)render()}));
 
 const nav=document.querySelector('.bnav');
@@ -1090,7 +1091,7 @@ $('evadm').addEventListener('click',async e=>{
 rulesUI();
 
 // --- Otomatik guncelleme: ana ekrana eklenmis uygulama eski surumde kalmasin ---
-const VER='48';
+const VER='49';
 fetch('index.html?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER='(\w+)'/);if(m&&m[1]!==VER&&!sessionStorage.getItem('mv'+m[1])){try{sessionStorage.setItem('mv'+m[1],1)}catch(e){}location.replace(location.pathname+'?v='+m[1])}else window.__spVer()}).catch(()=>window.__spVer());
 
 // Veri yukleme: 3 kez dene; olmazsa son basarili veriyi goster; o da yoksa "Tekrar dene"
