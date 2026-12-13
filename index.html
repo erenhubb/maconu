@@ -476,7 +476,7 @@ const EURO={UCL:'Şampiyonlar Ligi',UEL:'Avrupa Ligi',UECL:'Konferans Ligi'};
 const LN=c=>LIGS[c]||(EURO[c]?t(EURO[c]):c);
 const TK=T=>T.id!=null?String(T.id):'n:'+T.name;
 const SRC=()=>EURO[lig]?(((D&&D.comps)||{})[lig]||{teams:[]}).teams:(D?D.teams:[]);
-const PROG=()=>EURO[lig]?((((D&&D.comps)||{})[lig]||{}).progress||{mac_istatistik:0,toplam:0}):D.progress;
+const PROG=()=>D&&D.lgm&&D.lgm[lig]?D.lgm[lig].progress:EURO[lig]?((((D&&D.comps)||{})[lig]||{}).progress||{mac_istatistik:0,toplam:0}):D.progress;
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(v,d)=>EN?v.toFixed(d):v.toFixed(d).replace('.',',');
 const P=x=>EN?x+'%':'%'+x;
@@ -508,7 +508,7 @@ function render(){
   const rows=ok.sort((a,b)=>ord==='desc'?b.stats[S.id].v-a.stats[S.id].v:a.stats[S.id].v-b.stats[S.id].v);
   const mx=Math.max(1e-9,...ok.map(T=>T.stats[S.id].v));
   const avg=ok.length?ok.reduce((a,T)=>a+T.stats[S.id].v,0)/ok.length:0;
-  const av=S.pct?P(fmt(avg,S.d)):fmt(avg,S.d);const lab=EURO[lig]&&D.comps&&D.comps[lig]&&D.comps[lig].label?`<b class="lbadge">${D.comps[lig].label}</b> `:'';const info=lab+(S.partial&&!(pr.toplam&&pr.mac_istatistik>=pr.toplam)?(EN?`Collecting data: ${pr.mac_istatistik}/${pr.toplam} matches`:`Veri toplanıyor: ${pr.mac_istatistik}/${pr.toplam} maç`):(EN?`Average: ${av} · ${rows.length} teams`:`Ortalama: ${av} · ${rows.length} takım`));
+  const av=S.pct?P(fmt(avg,S.d)):fmt(avg,S.d);const lb=(EURO[lig]&&D.comps&&D.comps[lig]&&D.comps[lig].label)||(D.lgm&&D.lgm[lig]&&D.lgm[lig].label);const lab=lb?`<b class="lbadge">${lb}</b> `:'';const info=lab+(S.partial&&!(pr.toplam&&pr.mac_istatistik>=pr.toplam)?(EN?`Collecting data: ${pr.mac_istatistik}/${pr.toplam} matches`:`Veri toplanıyor: ${pr.mac_istatistik}/${pr.toplam} maç`):(EN?`Average: ${av} · ${rows.length} teams`:`Ortalama: ${av} · ${rows.length} takım`));
   return `<section class="page" role="tabpanel" aria-label="${S.ad}">
 <div class="ph"><h2>${S.ad}</h2><small>${EN?'Season average · '+(ord==='desc'?'most':'least'):'Sezon ortalaması · '+(ord==='desc'?'en çok':'en az')}</small></div>
 <p class="lgavg">${info}</p>
@@ -611,7 +611,7 @@ function showTeam(id){
  $('tps').innerHTML=n?`<div><b class="num">${ust}/${n}</b><span>${t('2.5 Üst')}</span><em>${EN?'Season':'Sezon'} ${sv('ust25')!=null?P(fmt(sv('ust25'),0)):'–'}</em></div>
 <div><b class="num">${kg}/${n}</b><span>${t('KG Var')}</span><em>${EN?'Season':'Sezon'} ${sv('kg')!=null?P(fmt(sv('kg'),0)):'–'}</em></div>
 <div><b class="num">${cs.length?fmt(cs.reduce((a,b)=>a+b,0)/cs.length,1):'–'}</b><span>${t('Korner ort.')}</span><em>${EN?'Season':'Sezon'} ${sv('korner')!=null?fmt(sv('korner'),1):'–'}</em></div>`:'';
- const EU=!!EURO[T.lc];
+ const EU=!!EURO[T.lc]||!!T.all;
  $('tpm').innerHTML=n?`<h3><span>${EU?LN(T.lc)+' · '+(EN?'all matches':'tüm maçlar')+' ('+n+')':(EN?'Last '+n+' matches':'Son '+n+' maç')}</span><span>⚑ = ${EN?'corners':'korner'}</span></h3>`+L.map(m=>{
   const me=m.h===T.name, gf=me?m.hg:m.ag, ga=me?m.ag:m.hg, r=gf>ga?'W':gf<ga?'L':'D';
   const c=v=>v==null?'–':v;
@@ -939,7 +939,7 @@ $('evadm').addEventListener('click',async e=>{
 rulesUI();
 
 // --- Otomatik guncelleme: ana ekrana eklenmis uygulama eski surumde kalmasin ---
-const VER='42';
+const VER='43';
 fetch('index.html?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER='(\w+)'/);if(m&&m[1]!==VER&&!sessionStorage.getItem('mv'+m[1])){try{sessionStorage.setItem('mv'+m[1],1)}catch(e){}location.replace(location.pathname+'?v='+m[1])}else window.__spVer()}).catch(()=>window.__spVer());
 
 // Veri yukleme: 3 kez dene; olmazsa son basarili veriyi goster; o da yoksa "Tekrar dene"
@@ -953,7 +953,7 @@ async function loadData(){
  for(let i=0;i<3;i++){
   try{const r=await fetch('data/stats.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();if(!d.teams||!d.teams.length)throw 0;
    // elle derlenen guncel veri (varsa) Avrupa kupalarinin uzerine yazilir
-   try{const m=await(await fetch('data/manual.json?'+Date.now(),{cache:'no-store'})).json();d.comps=d.comps||{};Object.assign(d.comps,m.comps||{});for(const c of Object.values(m.comps||{}))for(const x of c.teams||[])if(x.logo)XL[x.name]=x.logo}catch(e){}
+   try{const m=await(await fetch('data/manual.json?'+Date.now(),{cache:'no-store'})).json();d.comps=d.comps||{};Object.assign(d.comps,m.comps||{});for(const c of Object.values(m.comps||{}))for(const x of c.teams||[])if(x.logo)XL[x.name]=x.logo;d.lgm={};for(const[k,L]of Object.entries(m.leagues||{})){d.teams=d.teams.filter(T=>T.lc!==k).concat(L.teams);d.lgm[k]={label:L.label,progress:L.progress};for(const x of L.teams)if(x.logo)XL[x.name]=x.logo}}catch(e){}
    useData(d);try{localStorage.setItem('maconu-data',JSON.stringify(d))}catch(e){}return}
   catch(e){await new Promise(z=>setTimeout(z,[800,2500,5000][i]))}
  }
