@@ -508,7 +508,7 @@ function render(){
   const rows=ok.sort((a,b)=>ord==='desc'?b.stats[S.id].v-a.stats[S.id].v:a.stats[S.id].v-b.stats[S.id].v);
   const mx=Math.max(1e-9,...ok.map(T=>T.stats[S.id].v));
   const avg=ok.length?ok.reduce((a,T)=>a+T.stats[S.id].v,0)/ok.length:0;
-  const av=S.pct?P(fmt(avg,S.d)):fmt(avg,S.d);const lab=EURO[lig]&&D.comps&&D.comps[lig]&&D.comps[lig].label?`<b class="lbadge">${D.comps[lig].label}</b> `:'';const info=lab+(S.partial?(EN?`Collecting data: ${pr.mac_istatistik}/${pr.toplam} matches`:`Veri toplanıyor: ${pr.mac_istatistik}/${pr.toplam} maç`):(EN?`Average: ${av} · ${rows.length} teams`:`Ortalama: ${av} · ${rows.length} takım`));
+  const av=S.pct?P(fmt(avg,S.d)):fmt(avg,S.d);const lab=EURO[lig]&&D.comps&&D.comps[lig]&&D.comps[lig].label?`<b class="lbadge">${D.comps[lig].label}</b> `:'';const info=lab+(S.partial&&!(pr.toplam&&pr.mac_istatistik>=pr.toplam)?(EN?`Collecting data: ${pr.mac_istatistik}/${pr.toplam} matches`:`Veri toplanıyor: ${pr.mac_istatistik}/${pr.toplam} maç`):(EN?`Average: ${av} · ${rows.length} teams`:`Ortalama: ${av} · ${rows.length} takım`));
   return `<section class="page" role="tabpanel" aria-label="${S.ad}">
 <div class="ph"><h2>${S.ad}</h2><small>${EN?'Season average · '+(ord==='desc'?'most':'least'):'Sezon ortalaması · '+(ord==='desc'?'en çok':'en az')}</small></div>
 <p class="lgavg">${info}</p>
@@ -939,7 +939,7 @@ $('evadm').addEventListener('click',async e=>{
 rulesUI();
 
 // --- Otomatik guncelleme: ana ekrana eklenmis uygulama eski surumde kalmasin ---
-const VER='41';
+const VER='42';
 fetch('index.html?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER='(\w+)'/);if(m&&m[1]!==VER&&!sessionStorage.getItem('mv'+m[1])){try{sessionStorage.setItem('mv'+m[1],1)}catch(e){}location.replace(location.pathname+'?v='+m[1])}else window.__spVer()}).catch(()=>window.__spVer());
 
 // Veri yukleme: 3 kez dene; olmazsa son basarili veriyi goster; o da yoksa "Tekrar dene"
