@@ -1,0 +1,30 @@
+name: Guncel sezon + gunun maclari
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *"   # 06:17 (Kibris saati) - sabah guncellemesi
+    - cron: "47 21 * * *"  # 23:47 - gece, biten maclarin sonuclari
+permissions:
+  contents: write
+concurrency:
+  group: veri
+  cancel-in-progress: false
+jobs:
+  espn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Veriyi cek
+        run: python scripts/espn.py
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "macsira-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Guncel veri + gunun maclari"
+          for i in 1 2 3; do git push && break || (sleep 10; git pull --rebase); done
