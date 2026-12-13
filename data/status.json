@@ -1,0 +1,16 @@
+{
+ "updated": "2026-12-13T07:52+00:00",
+ "ok": true,
+ "stop": "gunluk limit",
+ "requests": 20,
+ "teams": 50,
+ "euro_teams": {
+  "UCL": 36,
+  "UEL": 36,
+  "UECL": 36
+ },
+ "progress": {
+  "mac_istatistik": 81,
+  "toplam": 1869
+ }
+}
