@@ -1,0 +1,53 @@
+{
+"updated": "2026-12-13T20:00:00Z",
+"matches": [
+{
+"lc": "TUR",
+"t": "2026-12-14T17:00:00Z",
+"h": "Gaziantep FK",
+"a": "Beşiktaş"
+},
+{
+"lc": "ING",
+"t": "2026-12-14T20:00:00Z",
+"h": "Hull City",
+"a": "Tottenham Hotspur"
+},
+{
+"lc": "ISP",
+"t": "2026-12-13T20:00:00Z",
+"h": "Real Madrid",
+"a": "Osasuna"
+},
+{
+"lc": "ISP",
+"t": "2026-12-14T20:00:00Z",
+"h": "Espanyol",
+"a": "Celta Vigo"
+},
+{
+"lc": "ITA",
+"t": "2026-12-14T17:30:00Z",
+"h": "Atalanta",
+"a": "Genoa"
+},
+{
+"lc": "ITA",
+"t": "2026-12-14T19:45:00Z",
+"h": "Juventus",
+"a": "Monza"
+},
+{
+"lc": "POR",
+"t": "2026-12-13T20:30:00Z",
+"h": "FC Porto",
+"a": "Estrela"
+},
+{
+"lc": "POR",
+"t": "2026-12-14T20:15:00Z",
+"h": "Benfica",
+"a": "SC Braga"
+}
+]
+}
