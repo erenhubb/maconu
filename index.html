@@ -266,6 +266,7 @@ body.vetk #grp,body.vetk #tabs,body.vetk .ctl,body.vetk #pages,body.vetk .wrap>.
 .hrow .hm small{display:block;font-size:12px;color:var(--soft);margin-top:2px;line-height:1.5}.hrow .hm small em{font-style:normal;font-weight:700;color:var(--ink)}
 .hrow .hp{min-width:44px;text-align:center;font:800 20px/1 'Barlow Condensed',sans-serif;color:#fff;border-radius:10px;padding:6px 8px}
 .hrow .hp.d0{color:#fff}.hrow .hp.d1{color:#2a2000}
+.lbadge{display:inline-block;font-weight:700;font-size:11px;color:#fff;background:#1E8A4C;border-radius:6px;padding:2px 7px;margin-right:4px}
 .note.wait{background:rgba(226,178,39,.12);border-radius:12px;padding:10px 12px;color:var(--ink)}
 .lbr.me{background:color-mix(in srgb,var(--pitch) 12%,transparent);border-radius:12px}
 .lbsep{text-align:center;color:var(--soft);padding:4px}
@@ -504,7 +505,7 @@ function render(){
   const rows=ok.sort((a,b)=>ord==='desc'?b.stats[S.id].v-a.stats[S.id].v:a.stats[S.id].v-b.stats[S.id].v);
   const mx=Math.max(1e-9,...ok.map(T=>T.stats[S.id].v));
   const avg=ok.length?ok.reduce((a,T)=>a+T.stats[S.id].v,0)/ok.length:0;
-  const av=S.pct?P(fmt(avg,S.d)):fmt(avg,S.d);const info=S.partial?(EN?`Collecting data: ${pr.mac_istatistik}/${pr.toplam} matches`:`Veri toplanıyor: ${pr.mac_istatistik}/${pr.toplam} maç`):(EN?`Average: ${av} · ${rows.length} teams`:`Ortalama: ${av} · ${rows.length} takım`);
+  const av=S.pct?P(fmt(avg,S.d)):fmt(avg,S.d);const lab=EURO[lig]&&D.comps&&D.comps[lig]&&D.comps[lig].label?`<b class="lbadge">${D.comps[lig].label}</b> `:'';const info=lab+(S.partial?(EN?`Collecting data: ${pr.mac_istatistik}/${pr.toplam} matches`:`Veri toplanıyor: ${pr.mac_istatistik}/${pr.toplam} maç`):(EN?`Average: ${av} · ${rows.length} teams`:`Ortalama: ${av} · ${rows.length} takım`));
   return `<section class="page" role="tabpanel" aria-label="${S.ad}">
 <div class="ph"><h2>${S.ad}</h2><small>${EN?'Season average · '+(ord==='desc'?'most':'least'):'Sezon ortalaması · '+(ord==='desc'?'en çok':'en az')}</small></div>
 <p class="lgavg">${info}</p>
@@ -933,7 +934,7 @@ $('evadm').addEventListener('click',async e=>{
 rulesUI();
 
 // --- Otomatik guncelleme: ana ekrana eklenmis uygulama eski surumde kalmasin ---
-const VER='38';
+const VER='39';
 fetch('index.html?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER='(\w+)'/);if(m&&m[1]!==VER&&!sessionStorage.getItem('mv'+m[1])){try{sessionStorage.setItem('mv'+m[1],1)}catch(e){}location.replace(location.pathname+'?v='+m[1])}else window.__spVer()}).catch(()=>window.__spVer());
 
 // Veri yukleme: 3 kez dene; olmazsa son basarili veriyi goster; o da yoksa "Tekrar dene"
@@ -946,6 +947,8 @@ function useData(d,old){
 async function loadData(){
  for(let i=0;i<3;i++){
   try{const r=await fetch('data/stats.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();if(!d.teams||!d.teams.length)throw 0;
+   // elle derlenen guncel veri (varsa) Avrupa kupalarinin uzerine yazilir
+   try{const m=await(await fetch('data/manual.json?'+Date.now(),{cache:'no-store'})).json();d.comps=d.comps||{};Object.assign(d.comps,m.comps||{})}catch(e){}
    useData(d);try{localStorage.setItem('maconu-data',JSON.stringify(d))}catch(e){}return}
   catch(e){await new Promise(z=>setTimeout(z,[800,2500,5000][i]))}
  }
