@@ -2,27 +2,46 @@ name: Veri guncelle
 on:
   workflow_dispatch:
   schedule:
-    - cron: "23 3 * * *"   # 06:23 TR
-    - cron: "41 10 * * *"  # 13:41 TR (yedek: sabah calismazsa)
+    - cron: "23 3 * * *"   # 06:23 TR (yedek; asil tetikleyici Supabase)
+    - cron: "41 10 * * *"  # 13:41 TR (yedek)
 permissions:
   contents: write
+concurrency:
+  group: veri
+  cancel-in-progress: false
 jobs:
   veri:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - name: Bugun zaten basariyla calisti mi?
+        id: kontrol
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, datetime
+          try:
+              s = json.load(open("data/status.json"))
+              today = datetime.datetime.utcnow().date().isoformat()
+              print("atla=" + ("true" if s.get("ok") and s.get("updated", "").startswith(today) else "false"))
+          except Exception:
+              print("atla=false")
+          PY
       - uses: actions/setup-python@v5
+        if: steps.kontrol.outputs.atla != 'true'
         with:
           python-version: "3.12"
       - name: Veriyi cek
+        id: cek
+        if: steps.kontrol.outputs.atla != 'true'
         run: python scripts/fetch.py
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-      - name: Veriyi kaydet
+      - name: Veriyi kaydet (hata olsa bile cekilen kisim kaybolmasin)
+        if: always() && steps.kontrol.outputs.atla != 'true'
         run: |
           git config user.name "macsira-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data
           git diff --cached --quiet || git commit -m "Veri guncellemesi"
-          git push
+          for i in 1 2 3; do git push && break || (sleep 10; git pull --rebase); done
