@@ -704,7 +704,7 @@ $('favl').addEventListener('click',e=>{const b=e.target.closest('[data-unfav]');
 
 // --- VS ---
 let VS={a:null,b:null},VSLOT='a';
-const VSROWS=[['gol',1],['yenen',-1],['kg',0],['ust25',0],['ust15',0],['ust35',0],['alt25',0],['cs',1],['fts',-1],['korner',1],['penalti',1],['kart',-1],['faul',-1],['sut',1],['isut',1],['top',1],['ofsayt',0]];
+const VSROWS=[['gol',1],['yenen',-1],['kg',0],['ust15',0],['ust25',0],['ust35',0],['alt25',0],['cs',1],['fts',-1],['korner',1],['penalti',1],['kart',-1],['faul',-1],['sut',1],['isut',1],['top',1],['ofsayt',0]];
 const vsKey=T=>T.lc+'|'+TK(T);
 const vsFind=k=>{if(!k)return null;const[lc,id]=[k.slice(0,k.indexOf('|')),k.slice(k.indexOf('|')+1)];return allTeams().find(x=>x.lc===lc&&TK(x)===id)||null};
 function vsSlot(s){const T=vsFind(VS[s]);return `<button type="button" class="vs-s${T?' on':''}" data-vs="${s}">${T?lg(T.id,T.name,'xl')+'<b>'+esc(T.name)+'</b><small>'+esc(LN(T.lc))+'</small>':'<span class="plus">+</span><b>'+t(s==='a'?'Sol takım':'Sağ takım')+'</b><small>'+t('Seçmek için dokun')+'</small>'}</button>`}
@@ -1090,7 +1090,7 @@ $('evadm').addEventListener('click',async e=>{
 rulesUI();
 
 // --- Otomatik guncelleme: ana ekrana eklenmis uygulama eski surumde kalmasin ---
-const VER='46';
+const VER='47';
 fetch('index.html?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER='(\w+)'/);if(m&&m[1]!==VER&&!sessionStorage.getItem('mv'+m[1])){try{sessionStorage.setItem('mv'+m[1],1)}catch(e){}location.replace(location.pathname+'?v='+m[1])}else window.__spVer()}).catch(()=>window.__spVer());
 
 // Veri yukleme: 3 kez dene; olmazsa son basarili veriyi goster; o da yoksa "Tekrar dene"
