@@ -2,7 +2,8 @@ name: Veri guncelle
 on:
   workflow_dispatch:
   schedule:
-    - cron: "23 3 * * *"
+    - cron: "23 3 * * *"   # 06:23 TR
+    - cron: "41 10 * * *"  # 13:41 TR (yedek: sabah calismazsa)
 permissions:
   contents: write
 jobs:
