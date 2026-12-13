@@ -414,6 +414,7 @@ body.vvs #grp,body.vvs #tabs,body.vvs .ctl,body.vvs #pages,body.vvs .wrap>.nav,b
 .fxgo{font:800 13px/1 'Barlow Condensed',sans-serif;color:var(--pitch);border:1.5px solid var(--pitch);border-radius:8px;padding:5px 7px}
 .fxo{font:800 15px/1 'Barlow Condensed',sans-serif;color:var(--soft);margin:18px 0 0}
 body.gmac #tabs,body.gmac .srch{display:none}
+.vsbk{border:none;background:transparent;color:var(--pitch);font:800 18px/1 'Barlow Condensed',sans-serif;padding:6px 0;margin:2px 0 0;cursor:pointer}
 </style>
 </head>
 <body>
@@ -666,7 +667,7 @@ let VIEW='home';
 const openS=k=>{
  if(k==='__home')k='home';else if(k==='home')k=VIEW;
  const base=k==='home'||k==='etk'||k==='vs';
- if(base){const ch=VIEW!==k;VIEW=k;document.body.classList.toggle('vetk',k==='etk');document.body.classList.toggle('vvs',k==='vs');if(k==='vs')vsUI();if(ch)scrollTo(0,0);if(k==='etk'&&typeof loadEv==='function')loadEv()}
+ if(base){const ch=VIEW!==k;VIEW=k;document.body.classList.toggle('vetk',k==='etk');document.body.classList.toggle('vvs',k==='vs');if(k!=='vs')vsBack=false;if(k==='vs')vsUI();if(ch)scrollTo(0,0);if(k==='etk'&&typeof loadEv==='function')loadEv()}
  nav.querySelectorAll('button').forEach(b=>b.dataset.s===k?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  document.querySelectorAll('.sheet.on').forEach(x=>{if(x.id!=='sh-'+k){x.classList.remove('up');x.firstElementChild.style.transform='';setTimeout(()=>{if(!x.classList.contains('up'))x.classList.remove('on')},260)}});
  openK=k;
@@ -751,10 +752,11 @@ function fxPage(S){
 }
 $('pages').addEventListener('click',e=>{const d=e.target.closest('[data-fxd]');if(d){FXD=+d.dataset.fxd;render();return}
  const f=e.target.closest('[data-fx]');if(!f)return;const m=D.fx[+f.dataset.fx];const H=fxT(m.lc,m.h),A=fxT(m.lc,m.a);
- if(!H||!A){toast(t('Bu maçın takım verisi henüz yok'));return}VS={a:vsKey(H),b:vsKey(A)};openS('vs');vsUI()});
+ if(!H||!A){toast(t('Bu maçın takım verisi henüz yok'));return}VS={a:vsKey(H),b:vsKey(A)};openS('vs');vsBack=true;try{history.pushState({vs:1},'')}catch(e){}vsUI();scrollTo(0,0)});
 
 // --- VS ---
-let VS={a:null,b:null},VSLOT='a';
+let VS={a:null,b:null},VSLOT='a',vsBack=false;
+function vsGoBack(){if(vsBack){try{history.back()}catch(e){vsBack=false;openS('__home')}}}
 const VSROWS=[['gol',1],['yenen',-1],['kg',0],['ust15',0],['ust25',0],['ust35',0],['alt25',0],['cs',1],['fts',-1],['korner',1],['penalti',1],['kart',-1],['faul',-1],['sut',1],['isut',1],['top',1],['ofsayt',0]];
 const vsKey=T=>T.lc+'|'+TK(T);
 const vsFind=k=>{if(!k)return null;const[lc,id]=[k.slice(0,k.indexOf('|')),k.slice(k.indexOf('|')+1)];return allTeams().find(x=>x.lc===lc&&TK(x)===id)||null};
@@ -765,7 +767,7 @@ function vsInfo(T){
 function vsUI(){
  if(!D){$('vsb').innerHTML='';return}
  const A=vsFind(VS.a),B=vsFind(VS.b);
- let h=`<div class="vs-top">${vsSlot('a')}<div class="vs-x">VS</div>${vsSlot('b')}</div>`;
+ let h=(vsBack?`<button type="button" class="vsbk" data-vsbk>‹ ${t('Maçlar')}</button>`:'')+`<div class="vs-top">${vsSlot('a')}<div class="vs-x">VS</div>${vsSlot('b')}</div>`;
  if(A&&B){
   const ra=vsInfo(A),rb=vsInfo(B);
   const row=(k,a,b,dir,fa,fb)=>{let wa='',wb='';if(dir&&a!=null&&b!=null&&a!==b){const aw=dir>0?a>b:a<b;wa=aw?' w':'';wb=aw?'':' w'}return `<div class="vs-r"><span class="a${wa}">${fa!=null?fa:a==null?'–':a}</span><span class="k">${k}</span><span class="b${wb}">${fb!=null?fb:b==null?'–':b}</span></div>`};
@@ -793,7 +795,7 @@ function vspUI(){
  const A=allTeams().filter(x=>!q||norm(x.name).includes(q)).sort((x,y)=>x.lc===y.lc?x.name.localeCompare(y.name):(LN(x.lc)).localeCompare(LN(y.lc)));
  $('vspl').innerHTML=A.length?A.map(x=>`<button type="button" class="vsi" data-k="${esc(vsKey(x))}">${lg(x.id,x.name,'md')}<span><b>${esc(x.name)}</b><small>${esc(LN(x.lc))}</small></span></button>`).join(''):'<p class="note">'+t('Bu isimde takım yok.')+'</p>';
 }
-$('vsb').addEventListener('click',e=>{const b=e.target.closest('[data-vs]');if(!b)return;VSLOT=b.dataset.vs;$('vsph').textContent=t(VSLOT==='a'?'Sol takımı seç':'Sağ takımı seç');$('vsq').value='';vspUI();openS('vsp')});
+$('vsb').addEventListener('click',e=>{if(e.target.closest('[data-vsbk]')){vsGoBack();return}const b=e.target.closest('[data-vs]');if(!b)return;VSLOT=b.dataset.vs;$('vsph').textContent=t(VSLOT==='a'?'Sol takımı seç':'Sağ takımı seç');$('vsq').value='';vspUI();openS('vsp')});
 $('vsq').addEventListener('input',vspUI);
 $('vsq').addEventListener('keydown',e=>e.stopPropagation());
 $('vspl').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;VS[VSLOT]=b.dataset.k;if(VSLOT==='a'&&!VS.b)VSLOT='b';openS('home');vsUI()});
@@ -839,7 +841,8 @@ function openTeam(id){
 $('pages').addEventListener('click',e=>{const r=e.target.closest('.row[data-id],tr[data-id]');if(r)openTeam(r.dataset.id)});
 $('pages').addEventListener('keydown',e=>{const r=e.target.closest('.row[data-id],tr[data-id]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openTeam(r.dataset.id)}});
 $('tpback').addEventListener('click',()=>closeTeam(false));
-addEventListener('popstate',()=>closeTeam(true));
+addEventListener('popstate',()=>{if(tpOpen){closeTeam(true);return}if(vsBack){vsBack=false;if(VIEW==='vs'){openS('__home');scrollTo(0,0)}}});
+{let sx=null,sy=0;const el=$('vsp');el.addEventListener('touchstart',e=>{const t0=e.touches[0];sx=t0.clientX<40&&vsBack?t0.clientX:null;sy=t0.clientY},{passive:true});el.addEventListener('touchend',e=>{if(sx==null)return;const t1=e.changedTouches[0];if(t1.clientX-sx>70&&Math.abs(t1.clientY-sy)<80)vsGoBack();sx=null},{passive:true})}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tpOpen&&!$('ad').classList.contains('on'))closeTeam(false)});
 
 // --- Hesap: Supabase (Google + e-posta), profil, yonetici ---
@@ -1141,7 +1144,7 @@ $('evadm').addEventListener('click',async e=>{
 rulesUI();
 
 // --- Otomatik guncelleme: ana ekrana eklenmis uygulama eski surumde kalmasin ---
-const VER='51';
+const VER='52';
 fetch('index.html?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER='(\w+)'/);if(m&&m[1]!==VER&&!sessionStorage.getItem('mv'+m[1])){try{sessionStorage.setItem('mv'+m[1],1)}catch(e){}location.replace(location.pathname+'?v='+m[1])}else window.__spVer()}).catch(()=>window.__spVer());
 
 // Veri yukleme: 3 kez dene; olmazsa son basarili veriyi goster; o da yoksa "Tekrar dene"
