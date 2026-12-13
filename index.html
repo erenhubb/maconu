@@ -482,7 +482,8 @@ const fmt=(v,d)=>EN?v.toFixed(d):v.toFixed(d).replace('.',',');
 const P=x=>EN?x+'%':'%'+x;
 const LOGO=id=>id?'https://media.api-sports.io/football/teams/'+id+'.png':'';
 let N2I={};
-const lg=(id,name,cls)=>`<span class="lg${cls?' '+cls:''}" aria-hidden="true">${id?`<img src="${LOGO(id)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:''}<b class="li">${esc(String(name||'?').trim().slice(0,1).toUpperCase())}</b></span>`;
+const XL={};
+const lg=(id,name,cls)=>{const u=id?LOGO(id):XL[name];return `<span class="lg${cls?' '+cls:''}" aria-hidden="true">${u?`<img src="${u}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:''}<b class="li">${esc(String(name||'?').trim().slice(0,1).toUpperCase())}</b></span>`};
 
 function buildTabs(){$('tabs').innerHTML=STATS.map((S,i)=>`<button class="tab" type="button" role="tab" aria-selected="${i===0}">${S.ad}</button>`).join('');$('tabs').scrollLeft=0}
 buildTabs();
@@ -938,7 +939,7 @@ $('evadm').addEventListener('click',async e=>{
 rulesUI();
 
 // --- Otomatik guncelleme: ana ekrana eklenmis uygulama eski surumde kalmasin ---
-const VER='40';
+const VER='41';
 fetch('index.html?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER='(\w+)'/);if(m&&m[1]!==VER&&!sessionStorage.getItem('mv'+m[1])){try{sessionStorage.setItem('mv'+m[1],1)}catch(e){}location.replace(location.pathname+'?v='+m[1])}else window.__spVer()}).catch(()=>window.__spVer());
 
 // Veri yukleme: 3 kez dene; olmazsa son basarili veriyi goster; o da yoksa "Tekrar dene"
@@ -952,7 +953,7 @@ async function loadData(){
  for(let i=0;i<3;i++){
   try{const r=await fetch('data/stats.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();if(!d.teams||!d.teams.length)throw 0;
    // elle derlenen guncel veri (varsa) Avrupa kupalarinin uzerine yazilir
-   try{const m=await(await fetch('data/manual.json?'+Date.now(),{cache:'no-store'})).json();d.comps=d.comps||{};Object.assign(d.comps,m.comps||{})}catch(e){}
+   try{const m=await(await fetch('data/manual.json?'+Date.now(),{cache:'no-store'})).json();d.comps=d.comps||{};Object.assign(d.comps,m.comps||{});for(const c of Object.values(m.comps||{}))for(const x of c.teams||[])if(x.logo)XL[x.name]=x.logo}catch(e){}
    useData(d);try{localStorage.setItem('maconu-data',JSON.stringify(d))}catch(e){}return}
   catch(e){await new Promise(z=>setTimeout(z,[800,2500,5000][i]))}
  }
