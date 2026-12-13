@@ -1,6 +1,6 @@
 # MacSira veri toplayici: her ligin ilk 5 takimi, birikimli istatistik.
 # Her calismada en fazla BUDGET istek kullanir, kaldigi yerden devam eder.
-import os, json, time, urllib.request
+import os, json, time, urllib.request, urllib.error
 from datetime import datetime, timezone
 
 KEY = os.environ["API_FOOTBALL_KEY"].strip()
@@ -16,22 +16,45 @@ used = 0
 class Stop(Exception):
     pass
 
+STOP = None   # neden durdugumuz (status.json'a yazilir)
+FATAL = False # gercek hata mi (alarm icin), yoksa normal dur mu (butce/gunluk limit)
+
 def get(path):
-    global used
+    """API'ye istek atar. Gecici hatalarda (internet, sunucu 5xx, dakikalik limit)
+    bekleyip tekrar dener; gunluk limit veya butce bitince durur."""
+    global used, FATAL
     if used >= BUDGET:
         raise Stop("butce bitti")
-    used += 1
-    time.sleep(6.5)  # ucretsiz plan: dakikada 10 istek
-    req = urllib.request.Request("https://v3.football.api-sports.io" + path,
-                                 headers={"x-apisports-key": KEY})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            d = json.load(r)
-    except Exception as e:  # 429 (gunluk limit) vb.: dur, eldekini kaydet
-        raise Stop(f"istek hatasi: {e}")
-    if d.get("errors"):
-        raise Stop(f"API hatasi: {d['errors']}")
-    return d["response"]
+    for attempt in range(1, 5):          # en fazla 4 deneme
+        used += 1
+        time.sleep(6.5)  # ucretsiz plan: dakikada 10 istek
+        req = urllib.request.Request("https://v3.football.api-sports.io" + path,
+                                     headers={"x-apisports-key": KEY})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                d = json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code == 429 or e.code >= 500:
+                wait = 65 if e.code == 429 else 20 * attempt
+                print(f"Gecici hata {e.code}, {wait}s sonra tekrar ({attempt}/4)")
+                time.sleep(wait); continue
+            FATAL = True
+            raise Stop(f"HTTP {e.code}")
+        except Exception as e:           # internet kopmasi, zaman asimi vb.
+            print(f"Baglanti hatasi: {e}, {20*attempt}s sonra tekrar ({attempt}/4)")
+            time.sleep(20 * attempt); continue
+        err = d.get("errors")
+        if err:
+            txt = json.dumps(err, ensure_ascii=False)
+            if isinstance(err, dict) and "rateLimit" in err:   # dakikalik limit: bekle
+                print("Dakikalik limit, 65s bekleniyor"); time.sleep(65); continue
+            if isinstance(err, dict) and "requests" in err:    # gunluk limit: normal dur
+                raise Stop("gunluk limit")
+            FATAL = True
+            raise Stop(f"API hatasi: {txt}")
+        return d["response"]
+    FATAL = True
+    raise Stop("4 denemede de basarisiz")
 
 def num(v):
     if v is None:
@@ -127,6 +150,7 @@ try:
         st = get(f"/fixtures/statistics?fixture={fid}")
         S[str(fid)] = {str(tm["team"]["id"]): {x["type"]: x["value"] for x in tm["statistics"]} for tm in st}
 except Stop as e:
+    STOP = str(e)
     print("Durdu:", e)
 
 json.dump(c, open(CACHE, "w"), ensure_ascii=False)
@@ -191,3 +215,12 @@ json.dump({"season": SEASON, "updated": datetime.now(timezone.utc).isoformat(tim
           open(OUT, "w"), ensure_ascii=False, indent=1)
 print(f"Istek: {used} | takim: {len(T)} | mac istatistigi: {done}/{total} | avrupa: " +
       ", ".join(f"{k} {v['progress']['mac_istatistik']}/{v['progress']['toplam']} ({len(v['teams'])} takim)" for k, v in comps.items()))
+
+# 6) Saglik dosyasi: zamanlayici ve alarm sistemi bunu okur
+json.dump({"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
+           "ok": not FATAL, "stop": STOP, "requests": used,
+           "teams": len(out), "euro_teams": {k: len(v["teams"]) for k, v in comps.items()},
+           "progress": {"mac_istatistik": done, "toplam": total}},
+          open("data/status.json", "w"), ensure_ascii=False, indent=1)
+if FATAL or not out:
+    raise SystemExit("HATA: veri cekme basarisiz -> " + str(STOP))
