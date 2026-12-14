@@ -155,7 +155,7 @@ def norm(s):
 
 def fixtures(D, now):
     today = now.date()
-    want = {today, today + dt.timedelta(days=1)}
+    want = {today + dt.timedelta(days=k) for k in range(-2, 3)}
     eid2 = {}
     for code, L in D.get('leagues', {}).items():
         for T in L['teams']:
@@ -172,7 +172,7 @@ def fixtures(D, now):
     out = []
     for code, slug in {**LG, **CUPS}.items():
         seen = set()
-        for d in [today - dt.timedelta(days=1), today, today + dt.timedelta(days=1), today + dt.timedelta(days=2)]:
+        for d in [today + dt.timedelta(days=k) for k in range(-3, 4)]:
             for e in board(slug, d) or []:
                 if e['id'] in seen:
                     continue
