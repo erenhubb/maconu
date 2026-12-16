@@ -9,6 +9,7 @@ LG = {'TUR': 'tur.1', 'ING': 'eng.1', 'ISP': 'esp.1', 'ITA': 'ita.1', 'ALM': 'ge
 CUPS = {'UCL': 'uefa.champions', 'UEL': 'uefa.europa', 'UECL': 'uefa.europa.conf'}
 START = dt.date(2026, 7, 24)
 TZ = ZoneInfo('Asia/Famagusta')
+CUPFIX = {"Red Star Belgrade": "FK Crvena zvezda", "Ajax Amsterdam": "AFC Ajax", "KuPS Kuopio": "KuPS"}
 NAMEFIX = {"Internazionale": "Inter", "FC Cologne": "1. FC Köln", "Hamburg SV": "Hamburger SV", "Bayern Munich": "Bayern München",
            "Mainz": "Mainz 05", "1. FC Union Berlin": "Union Berlin", "Ajax Amsterdam": "Ajax", "Feyenoord Rotterdam": "Feyenoord",
            "PSV Eindhoven": "PSV", "Maritimo": "Marítimo", "C.D. Nacional": "Nacional", "Vitória de Guimaraes": "Vitória de Guimarães",
@@ -167,8 +168,19 @@ def fixtures(D, now):
         L = cupnames.get(c) or []
         if not L:
             return raw
+        if raw in CUPFIX:
+            return CUPFIX[raw]
+        if raw in L:
+            return raw
         b = max(L, key=lambda x: difflib.SequenceMatcher(None, norm(x), norm(raw)).ratio())
-        return b if difflib.SequenceMatcher(None, norm(b), norm(raw)).ratio() > 0.55 else raw
+        if difflib.SequenceMatcher(None, norm(b), norm(raw)).ratio() > 0.55:
+            return b
+        rw = set(norm(raw).split())
+        cands = [x for x in L if any(w in rw for w in norm(x).split() if len(w) >= 4)]
+        if len(cands) == 1:
+            return cands[0]
+        print('ESLESMEYEN KUPA TAKIMI:', c, raw)
+        return raw
     out = []
     for code, slug in {**LG, **CUPS}.items():
         seen = set()
