@@ -763,7 +763,7 @@ $('favl').addEventListener('click',e=>{const b=e.target.closest('[data-unfav]');
 let FXD=0;
 const dkey=dt=>{const x=new Date(dt);return x.getFullYear()+'-'+x.getMonth()+'-'+x.getDate()};
 const hm=dt=>{const x=new Date(dt);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
-const fxT=(lc,n)=>D.teams.find(x=>x.lc===lc&&x.name===n)||allTeams().find(x=>x.name===n);
+const fxT=(lc,n)=>allTeams().find(x=>x.lc===lc&&x.name===n)||allTeams().find(x=>x.name===n);
 function fxPage(S){
  const now=new Date(),dk=o=>{const x=new Date(now);x.setDate(x.getDate()+o);return x};
  const L=(D.fx||[]).map((m,i)=>({...m,i}));
@@ -1283,7 +1283,7 @@ $('evadm').addEventListener('click',async e=>{
 rulesUI();
 
 // --- Otomatik guncelleme: ana ekrana eklenmis uygulama eski surumde kalmasin ---
-const VER='59';
+const VER='60';
 fetch('index.html?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VER='(\w+)'/);if(m&&m[1]!==VER&&!sessionStorage.getItem('mv'+m[1])){try{sessionStorage.setItem('mv'+m[1],1)}catch(e){}location.replace(location.pathname+'?v='+m[1])}else window.__spVer()}).catch(()=>window.__spVer());
 
 // Veri yukleme: 3 kez dene; olmazsa son basarili veriyi goster; o da yoksa "Tekrar dene"
